@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Tracker Notebook — Printable Madras Indie Sticker Sheet (A4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Quicksand", "Segoe UI", sans-serif;
+      background: #23201e;
+      color: #2c1914;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 20px;
+      background: #141211;
+      color: #f7f3ed;
+      font-size: 13px;
+    }
+    .toolbar-title { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #141211;
+      background: #f5dfb2;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .toolbar button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: #e69d1e;
+      color: #1c1308;
+      cursor: pointer;
+    }
+    .toolbar-hint { width: 100%; font-size: 11px; color: #c4bab2; }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #fff9ef;
+      padding: 12mm 13mm;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 6mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.4mm;
+      background: linear-gradient(90deg, #b83c32 0%, #b83c32 40%, #e69d1e 40%, #e69d1e 70%, #1f6b53 70%, #1f6b53 100%);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 0.45mm solid #b83c32;
+      padding-bottom: 2.5mm;
+      margin-top: 2mm;
+    }
+    .sheet-head h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 20pt;
+      color: #b83c32;
+      line-height: 1;
+    }
+    .sheet-head span {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6b4238;
+    }
+
+    .sticker-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 4.5mm;
+    }
+
+    .sticker {
+      background: var(--s-bg, #fff);
+      color: var(--s-ink, #fff);
+      border: 0.45mm dashed rgba(44, 25, 20, 0.24);
+      outline: 1.4mm solid #ffffff;
+      outline-offset: -1.6mm;
+      border-radius: var(--s-rad, 6mm);
+      padding: 4mm 3mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.4mm;
+      box-shadow: 0 1mm 2.5mm rgba(44, 25, 20, 0.08);
+    }
+
+    .sticker .icon { font-size: 18pt; line-height: 1; }
+    .sticker .main {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 10.5pt;
+      line-height: 1.15;
+    }
+    .sticker .sub {
+      font-family: "Caveat", cursive;
+      font-size: 11.5pt;
+      font-weight: 700;
+      line-height: 1.05;
+      opacity: 0.92;
+    }
+
+    .sticker.pill { border-radius: 999px; }
+    .sticker.stamp { border-radius: 2.5mm; }
+    .sticker.badge { border-radius: 50%; aspect-ratio: 1; justify-self: center; align-self: center; width: 38mm; height: 38mm; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8f6f62;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .stage { padding: 0; display: block; }
+      .sheet { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>2027 Motivation &amp; Joy Sticker Sheet</span>
+      <span class="toolbar-badge">20 Printable Stickers • A4</span>
+    </div>
+    <button type="button" onclick="window.print()">Print on A4 Sticker Paper / PDF</button>
+    <div class="toolbar-hint">
+      Print at <strong>100% Scale</strong>, <strong>Margins: None</strong>, with <strong>Background graphics</strong> checked. Cut along the faint dashed lines and paste anywhere in your 2027 Tracker Notebook!
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="sheet" aria-label="Printable Sticker Sheet">
+      <div class="sheet-head">
+        <h1>2027 Mood &amp; Motivation Stickers</h1>
+        <span>Cut &amp; Paste &bull; A4</span>
+      </div>
+
+      <div class="sticker-grid">
+        <div class="sticker" style="--s-bg:#b83c32;--s-ink:#fff7e6;">
+          <span class="icon">✦</span>
+          <span class="main">You Got<br/>This!</span>
+          <span class="sub">keep shining</span>
+        </div>
+
+        <div class="sticker badge" style="--s-bg:#e69d1e;--s-ink:#2c1914;">
+          <span class="icon">✿</span>
+          <span class="main">Bloom<br/>2027</span>
+          <span class="sub">slow &amp; steady</span>
+        </div>
+
+        <div class="sticker stamp" style="--s-bg:#1f6b53;--s-ink:#fff7e6;">
+          <span class="icon">✓</span>
+          <span class="main">Goal<br/>Crushed!</span>
+          <span class="sub">so proud</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#d95d84;--s-ink:#fff7e6;">
+          <span class="icon">☕</span>
+          <span class="main">Coffee<br/>Break</span>
+          <span class="sub">pause &amp; sip</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#1d5d73;--s-ink:#fff7e6;">
+          <span class="icon">★</span>
+          <span class="main">Good Vibes<br/>Only</span>
+          <span class="sub">today is bright</span>
+        </div>
+
+        <div class="sticker stamp" style="--s-bg:#f8ebd0;--s-ink:#6b3b28;">
+          <span class="icon">♡</span>
+          <span class="main">Self-Care<br/>Day</span>
+          <span class="sub">rest is productive</span>
+        </div>
+
+        <div class="sticker badge" style="--s-bg:#b33262;--s-ink:#fff7ee;">
+          <span class="icon">✺</span>
+          <span class="main">Celebrate<br/>Small Wins</span>
+          <span class="sub">every step counts</span>
+        </div>
+
+        <div class="sticker" style="--s-bg:#c4742d;--s-ink:#fff9ee;">
+          <span class="icon">☀</span>
+          <span class="main">Fresh<br/>Start</span>
+          <span class="sub">new energy</span>
+        </div>
+
+        <div class="sticker stamp" style="--s-bg:#dbece3;--s-ink:#1f523d;">
+          <span class="icon">✿</span>
+          <span class="main">Treat<br/>Yourself</span>
+          <span class="sub">you earned it</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#344c7a;--s-ink:#fff7e6;">
+          <span class="icon">☾</span>
+          <span class="main">Sleep<br/>Early</span>
+          <span class="sub">recharge well</span>
+        </div>
+
+        <div class="sticker" style="--s-bg:#f7dfd9;--s-ink:#8f2a22;">
+          <span class="icon">♥</span>
+          <span class="main">Grateful<br/>Today</span>
+          <span class="sub">3 happy things</span>
+        </div>
+
+        <div class="sticker badge" style="--s-bg:#4f7a3e;--s-ink:#fff9ec;">
+          <span class="icon">✎</span>
+          <span class="main">Dream<br/>Big</span>
+          <span class="sub">make it happen</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#6f3b5e;--s-ink:#fff5f8;">
+          <span class="icon">♫</span>
+          <span class="main">Happy<br/>Playlist</span>
+          <span class="sub">joy mode on</span>
+        </div>
+
+        <div class="sticker stamp" style="--s-bg:#e8a825;--s-ink:#2c1914;">
+          <span class="icon">⚡</span>
+          <span class="main">Focus<br/>Time</span>
+          <span class="sub">one thing at a time</span>
+        </div>
+
+        <div class="sticker" style="--s-bg:#155c6b;--s-ink:#fff8eb;">
+          <span class="icon">✧</span>
+          <span class="main">Create<br/>Freely</span>
+          <span class="sub">no perfection needed</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#fde6ee;--s-ink:#a8325f;">
+          <span class="icon">❀</span>
+          <span class="main">Date<br/>With Me</span>
+          <span class="sub">joyful hour</span>
+        </div>
+
+        <div class="sticker badge" style="--s-bg:#c0523d;--s-ink:#fff7e6;">
+          <span class="icon">♥</span>
+          <span class="main">Kind To<br/>Myself</span>
+          <span class="sub">always</span>
+        </div>
+
+        <div class="sticker stamp" style="--s-bg:#dce3f0;--s-ink:#283b61;">
+          <span class="icon">📖</span>
+          <span class="main">Read &amp;<br/>Unwind</span>
+          <span class="sub">15 cozy mins</span>
+        </div>
+
+        <div class="sticker" style="--s-bg:#f6ecd6;--s-ink:#5c4223;">
+          <span class="icon">🌿</span>
+          <span class="main">Breathe<br/>In Peace</span>
+          <span class="sub">you are enough</span>
+        </div>
+
+        <div class="sticker pill" style="--s-bg:#9e3e3e;--s-ink:#fff7e6;">
+          <span class="icon">🎉</span>
+          <span class="main">Did It<br/>Anyway!</span>
+          <span class="sub">proud moment</span>
+        </div>
+      </div>
+
+      <div class="footer-note">2027 Tracker Notebook &nbsp;&bull;&nbsp; Printable Sticker Companion Sheet &nbsp;&bull;&nbsp; 210 &times; 297 mm (A4)</div>
+    </section>
+  </main>
+</body>
+</html>
