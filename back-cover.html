@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Tracker Notebook — All Back Cover Themes (A4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== 4 VIBRANT PAKKAM-INSPIRED FULL-PAGE PALETTES ===== */
+    :root {
+      --font-display: "Fraunces", "Georgia", serif;
+      --font-script: "Caveat", cursive;
+      --font-sans: "Quicksand", "Segoe UI", sans-serif;
+    }
+
+    .theme-terracotta {
+      --bg-main: #b83c32;
+      --bg-deep: #8f2a22;
+      --band-1: #e69d1e;
+      --band-2: #1f6b53;
+      --band-3: #d95d84;
+      --band-4: #1d5d73;
+      --cream: #fff7e6;
+      --cream-soft: #fdecd0;
+      --ink: #2c1914;
+      --ink-muted: #6b4238;
+    }
+
+    .theme-peacock {
+      --bg-main: #155c6b;
+      --bg-deep: #0f424d;
+      --band-1: #e8a428;
+      --band-2: #cf456e;
+      --band-3: #d85a3a;
+      --band-4: #3f8f66;
+      --cream: #fff8eb;
+      --cream-soft: #f7ebd4;
+      --ink: #172e34;
+      --ink-muted: #3e646e;
+    }
+
+    .theme-busgreen {
+      --bg-main: #1f6143;
+      --bg-deep: #154530;
+      --band-1: #e8a825;
+      --band-2: #c44438;
+      --band-3: #d65a86;
+      --band-4: #246f85;
+      --cream: #fff9ec;
+      --cream-soft: #f6ecd6;
+      --ink: #182b22;
+      --ink-muted: #426352;
+    }
+
+    .theme-rani {
+      --bg-main: #b33262;
+      --bg-deep: #852046;
+      --band-1: #f0ad26;
+      --band-2: #1f7069;
+      --band-3: #e06a3b;
+      --band-4: #3a4f8a;
+      --cream: #fff7ee;
+      --cream-soft: #fceadb;
+      --ink: #331622;
+      --ink-muted: #724055;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #23201e;
+      color: #2c1914;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 20px;
+      background: #141211;
+      color: #f7f3ed;
+      font-size: 13px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+    .toolbar-title { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #141211;
+      background: #f5dfb2;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .toolbar-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar select, .toolbar button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid #4d4540;
+      background: #2a2522;
+      color: #fff;
+      cursor: pointer;
+    }
+    .toolbar button.primary {
+      background: #e69d1e;
+      color: #1c1308;
+      border-color: #e69d1e;
+    }
+    .toolbar-hint { width: 100%; font-size: 11px; color: #c4bab2; }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 26px 16px 48px;
+    }
+
+    .theme-group-label {
+      width: 210mm;
+      color: #f5dfb2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-left: 4px solid #e69d1e;
+      background: rgba(255,255,255,0.06);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      background: var(--bg-main);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.38);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    body.size-bleed .sheet {
+      width: 216mm;
+      height: 303mm;
+    }
+
+    body.size-bleed .theme-group-label {
+      width: 216mm;
+    }
+
+    .sheet.blank-inside {
+      background: var(--cream);
+    }
+
+    .art-layer,
+    .inside-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Screen-only spiral punch guide on RIGHT edge of back cover */
+    @media screen {
+      .sheet.back-cover::before {
+        content: "";
+        position: absolute;
+        top: 12mm;
+        bottom: 12mm;
+        right: 8mm;
+        width: 4mm;
+        background-image: radial-gradient(circle, rgba(255,255,255,0.52) 1.4mm, transparent 1.6mm);
+        background-size: 4mm 10mm;
+        background-repeat: repeat-y;
+        pointer-events: none;
+        z-index: 30;
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: 20mm 24mm 18mm 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .top-pill {
+      background: var(--cream);
+      color: var(--bg-deep);
+      border: 0.65mm solid var(--band-1);
+      padding: 1.8mm 6mm;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      box-shadow: 0 2mm 0 rgba(0,0,0,0.14);
+    }
+
+    .medallion {
+      width: 124mm;
+      background: var(--cream);
+      border: 1.2mm solid var(--band-1);
+      border-radius: 8mm;
+      padding: 11mm 10mm;
+      box-shadow:
+        0 0 0 2.2mm var(--bg-deep),
+        0 0 0 3.2mm var(--cream-soft),
+        0 4mm 0 rgba(0,0,0,0.18);
+    }
+
+    .crest {
+      width: 46mm;
+      height: 34mm;
+      margin: 0 auto 4mm;
+      display: block;
+    }
+
+    .quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 24pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 3mm;
+    }
+
+    .script {
+      font-family: var(--font-script);
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--bg-main);
+      margin-bottom: 5mm;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 2.6mm;
+    }
+
+    .dots span {
+      width: 3.6mm;
+      height: 3.6mm;
+      border-radius: 50%;
+      border: 0.35mm solid rgba(0,0,0,0.12);
+    }
+
+    .bottom-stamp {
+      background: var(--cream);
+      color: var(--ink-muted);
+      border: 0.65mm solid var(--band-1);
+      padding: 2.4mm 7mm;
+      border-radius: 999px;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 2mm 0 rgba(0,0,0,0.14);
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .stage { padding: 0; display: block; gap: 0; }
+      .sheet { box-shadow: none; margin: 0; }
+    }
+  </style>
+  <style id="dynamicPageRule"></style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>2027 Back Covers — All 4 Themes</span>
+      <span class="toolbar-badge" id="sizeBadge">8 Pages • 210 × 297 mm (Exact A4)</span>
+    </div>
+    <div class="toolbar-controls">
+      <select id="sizeSelect" aria-label="Page size">
+        <option value="a4" selected>Exact A4 (210 × 297 mm)</option>
+        <option value="bleed">A4 + 3mm Bleed (216 × 303 mm)</option>
+      </select>
+      <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <div class="toolbar-hint">
+      All 4 back cover themes stacked one after another (each preceded by its matching bordered inside back cover). Print just the page pair you like (<strong>Pages 1–2</strong>, <strong>3–4</strong>, <strong>5–6</strong>, or <strong>7–8</strong>) with <strong>Scale: 100%</strong>, <strong>Margins: None</strong>, and <strong>Background graphics</strong> checked.
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <script>
+    const THEMES = [
+      { id: "terracotta", label: "Theme 1 (Pages 1–2) — Terracotta & Marigold", dots: ["#b83c32", "#e69d1e", "#1f6b53", "#d95d84", "#1d5d73", "#c4742d"] },
+      { id: "peacock",    label: "Theme 2 (Pages 3–4) — Peacock Teal & Lotus",  dots: ["#155c6b", "#e8a428", "#cf456e", "#d85a3a", "#3f8f66", "#344c7a"] },
+      { id: "busgreen",   label: "Theme 3 (Pages 5–6) — Madras Bus Green & Brass", dots: ["#1f6143", "#e8a825", "#c44438", "#d65a86", "#246f85", "#8c4f6e"] },
+      { id: "rani",       label: "Theme 4 (Pages 7–8) — Rani Pink & Turmeric",  dots: ["#b33262", "#f0ad26", "#1f7069", "#e06a3b", "#3a4f8a", "#5f8c3e"] }
+    ];
+
+    function renderInsideBack(t) {
+      const checkId = `inCheckB_${t.id}`;
+      return `
+        <section class="sheet blank-inside theme-${t.id}" aria-label="${t.label} Inside Back Cover">
+          <svg class="inside-border-svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="${checkId}" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="var(--band-1)" opacity="0.55" />
+                <rect width="5" height="10" fill="var(--band-2)" opacity="0.35" />
+                <rect width="10" height="5" fill="var(--band-3)" opacity="0.28" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="10" height="297" fill="url(#${checkId})" />
+            <line x1="10" y1="0" x2="10" y2="297" stroke="var(--bg-main)" stroke-width="0.9" opacity="0.65" />
+            <rect x="10" y="0" width="200" height="5.5" fill="var(--band-2)" opacity="0.88" />
+            <rect x="10" y="5.5" width="200" height="2" fill="var(--band-1)" />
+            <rect x="10" y="291.5" width="200" height="5.5" fill="var(--band-2)" opacity="0.88" />
+            <rect x="10" y="289.5" width="200" height="2" fill="var(--band-1)" />
+            <rect x="19" y="15" width="180" height="267" rx="4" fill="none" stroke="var(--bg-main)" stroke-width="0.9" opacity="0.82" />
+            <rect x="22.5" y="18.5" width="173" height="260" rx="2.5" fill="none" stroke="var(--band-1)" stroke-width="0.45" opacity="0.9" />
+            <g fill="var(--bg-main)">
+              <polygon points="22.5,18.5 27.5,18.5 22.5,23.5" />
+              <polygon points="195.5,18.5 190.5,18.5 195.5,23.5" />
+              <polygon points="22.5,278.5 27.5,278.5 22.5,273.5" />
+              <polygon points="195.5,278.5 190.5,278.5 195.5,273.5" />
+            </g>
+            ${[[30,26],[188,26],[30,271],[188,271]].map(([x,y]) => `
+              <g transform="translate(${x},${y})" fill="var(--band-3)">
+                <circle r="2.2" />
+                <circle cx="0" cy="-4.2" r="1.1" fill="var(--band-1)" />
+                <circle cx="4.2" cy="0" r="1.1" fill="var(--band-1)" />
+                <circle cx="0" cy="4.2" r="1.1" fill="var(--band-1)" />
+                <circle cx="-4.2" cy="0" r="1.1" fill="var(--band-1)" />
+              </g>
+            `).join("")}
+          </svg>
+        </section>
+      `;
+    }
+
+    function renderBackCover(t) {
+      const tileId = `tileB_${t.id}`;
+      const checkId = `checkB_${t.id}`;
+      const dotsHtml = t.dots.map(c => `<span style="background:${c};"></span>`).join("");
+
+      return `
+        <section class="sheet back-cover theme-${t.id}" aria-label="${t.label} Back Cover">
+          <svg class="art-layer" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="${tileId}" width="30" height="30" patternUnits="userSpaceOnUse">
+                <rect width="30" height="30" fill="var(--bg-main)" />
+                <polygon points="15,2 28,15 15,28 2,15" fill="var(--bg-deep)" opacity="0.45" />
+                <circle cx="15" cy="15" r="4.5" fill="var(--band-1)" opacity="0.30" />
+                <circle cx="0" cy="0" r="2.2" fill="var(--cream)" opacity="0.24" />
+                <circle cx="30" cy="0" r="2.2" fill="var(--cream)" opacity="0.24" />
+                <circle cx="0" cy="30" r="2.2" fill="var(--cream)" opacity="0.24" />
+                <circle cx="30" cy="30" r="2.2" fill="var(--cream)" opacity="0.24" />
+              </pattern>
+              <pattern id="${checkId}" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="var(--band-1)" />
+                <rect width="6" height="12" fill="var(--band-2)" opacity="0.55" />
+                <rect width="12" height="6" fill="var(--band-3)" opacity="0.45" />
+                <line x1="0" y1="3" x2="12" y2="3" stroke="var(--cream)" stroke-width="0.6" opacity="0.65" />
+                <line x1="3" y1="0" x2="3" y2="12" stroke="var(--cream)" stroke-width="0.6" opacity="0.65" />
+              </pattern>
+            </defs>
+            <rect width="210" height="297" fill="url(#${tileId})" />
+            <rect x="0" y="0" width="196" height="12" fill="var(--band-2)" />
+            <rect x="0" y="12" width="196" height="4" fill="var(--band-1)" />
+            <rect x="0" y="16" width="196" height="2.2" fill="var(--cream)" opacity="0.88" />
+            <rect x="0" y="285" width="196" height="12" fill="var(--band-2)" />
+            <rect x="0" y="281" width="196" height="4" fill="var(--band-1)" />
+            <rect x="0" y="278.8" width="196" height="2.2" fill="var(--cream)" opacity="0.88" />
+            <rect x="196" y="0" width="14" height="297" fill="url(#${checkId})" />
+            <rect x="194" y="0" width="2" height="297" fill="var(--cream)" opacity="0.92" />
+
+            <g transform="translate(28,42)">
+              <circle r="21" fill="var(--band-4)" opacity="0.92" />
+              <circle r="16" fill="var(--band-1)" />
+              <g fill="var(--cream)">
+                <ellipse rx="3.8" ry="10" cy="-8.5" />
+                <ellipse rx="3.8" ry="10" cy="8.5" />
+                <ellipse rx="10" ry="3.8" cx="-8.5" />
+                <ellipse rx="10" ry="3.8" cx="8.5" />
+              </g>
+              <circle r="5.5" fill="var(--band-3)" />
+            </g>
+            <g transform="translate(168,46)">
+              <circle r="16" fill="var(--band-3)" opacity="0.92" />
+              <circle r="11" fill="var(--band-1)" />
+              <circle r="5" fill="var(--cream)" />
+            </g>
+            <g transform="translate(166,248)">
+              <circle r="21" fill="var(--band-2)" opacity="0.95" />
+              <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="var(--band-1)" />
+              <circle r="6" fill="var(--cream)" />
+            </g>
+            <g transform="translate(28,244)">
+              <circle r="20" fill="var(--band-3)" opacity="0.95" />
+              <g fill="var(--cream)">
+                <circle cy="-10" r="5" />
+                <circle cx="9.5" cy="-3" r="5" />
+                <circle cx="6" cy="8" r="5" />
+                <circle cx="-6" cy="8" r="5" />
+                <circle cx="-9.5" cy="-3" r="5" />
+              </g>
+              <circle r="5.5" fill="var(--band-1)" />
+            </g>
+            <polygon points="18,148 26,156 18,164 10,156" fill="var(--band-1)" />
+            <polygon points="178,148 186,156 178,164 170,156" fill="var(--band-1)" />
+          </svg>
+
+          <div class="content">
+            <div class="top-pill">✦ 2027 ✦</div>
+            <div class="medallion">
+              <svg class="crest" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M 38 92 A 52 52 0 0 1 142 92" fill="none" stroke="var(--bg-main)" stroke-width="10" stroke-linecap="round" opacity="0.88" />
+                <path d="M 52 92 A 38 38 0 0 1 128 92" fill="none" stroke="var(--band-1)" stroke-width="10" stroke-linecap="round" />
+                <path d="M 66 92 A 24 24 0 0 1 114 92" fill="none" stroke="var(--band-2)" stroke-width="9" stroke-linecap="round" />
+                <path d="M 80 92 A 10 10 0 0 1 100 92" fill="none" stroke="var(--band-3)" stroke-width="8" stroke-linecap="round" />
+                <g transform="translate(90,26) scale(0.75)">
+                  <circle cx="0" cy="-14" r="8" fill="#fff" stroke="var(--bg-main)" stroke-width="1.6" />
+                  <circle cx="13" cy="-4" r="8" fill="#fff" stroke="var(--bg-main)" stroke-width="1.6" />
+                  <circle cx="8" cy="11" r="8" fill="#fff" stroke="var(--bg-main)" stroke-width="1.6" />
+                  <circle cx="-8" cy="11" r="8" fill="#fff" stroke="var(--bg-main)" stroke-width="1.6" />
+                  <circle cx="-13" cy="-4" r="8" fill="#fff" stroke="var(--bg-main)" stroke-width="1.6" />
+                  <circle cx="0" cy="0" r="6.5" fill="var(--band-1)" />
+                </g>
+              </svg>
+              <p class="quote">Little steps,<br />every single day.</p>
+              <p class="script">here’s to a bright, creative 2027 ✦</p>
+              <div class="dots">${dotsHtml}</div>
+            </div>
+            <div class="bottom-stamp">Tracker Notebook &nbsp;&bull;&nbsp; 48 Pages &nbsp;&bull;&nbsp; 210 &times; 297 mm (A4)</div>
+          </div>
+        </section>
+      `;
+    }
+
+    document.getElementById("stage").innerHTML = THEMES.map(t => `
+      <div class="theme-group-label no-print">${t.label}</div>
+      ${renderInsideBack(t)}
+      ${renderBackCover(t)}
+    `).join("");
+
+    document.getElementById("sizeSelect").addEventListener("change", (e) => {
+      const isBleed = e.target.value === "bleed";
+      document.body.classList.toggle("size-bleed", isBleed);
+      document.getElementById("sizeBadge").textContent = isBleed
+        ? "8 Pages • 216 × 303 mm (A4 + 3mm Bleed)"
+        : "8 Pages • 210 × 297 mm (Exact A4)";
+      document.getElementById("dynamicPageRule").textContent = isBleed
+        ? "@page { size: 216mm 303mm; margin: 0; }"
+        : "@page { size: A4 portrait; margin: 0; }";
+    });
+  </script>
+</body>
+</html>
