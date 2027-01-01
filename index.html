@@ -1698,27 +1698,128 @@
       max-width: 220px;
     }
 
-    /* ===== AUTH OVERLAY & ADMIN MODAL ===== */
+    /* ===== AUTH OVERLAY (VIBRANT MOTIVATIONAL CANVAS) & ADMIN MODAL ===== */
     .auth-overlay {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: linear-gradient(135deg, #2b1d19 0%, #4b241d 48%, #1d4235 100%);
+      background:
+        radial-gradient(circle at 14% 18%, rgba(230, 157, 30, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(217, 93, 132, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 18% 84%, rgba(31, 107, 83, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 84% 82%, rgba(29, 93, 115, 0.36) 0%, transparent 46%),
+        linear-gradient(135deg, #fff5e4 0%, #fce8e1 48%, #e9f4ee 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow: hidden;
+    }
+    .auth-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(184, 60, 50, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 60, 50, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
     }
     .auth-overlay.hidden { display: none; }
-    .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: #fff9ef;
-      color: #2c1914;
-      border-radius: 16px;
-      padding: 28px 26px 24px;
+
+    /* Floating motivational stickers, brain/mind-map, quotes & consistency cards */
+    .auth-bg-floaters {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .floater {
+      position: absolute;
+      user-select: none;
+      will-change: transform;
+    }
+    .f-sticker {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      border: 2px dashed rgba(44, 25, 20, 0.22);
+      outline: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(44, 25, 20, 0.14);
+      white-space: nowrap;
+    }
+    .f-card {
+      background: rgba(255, 251, 244, 0.94);
       border: 2px solid #e69d1e;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 26px rgba(44, 25, 20, 0.14);
+      color: #2c1914;
+    }
+    .f-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 700;
+      max-width: 210px;
+      line-height: 1.3;
+    }
+    .f-quote small {
+      display: block;
+      font-family: var(--font-script);
+      font-style: normal;
+      font-size: 16px;
+      color: #b83c32;
+      margin-top: 2px;
+    }
+    .f-streak-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .f-streak-dots span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    @keyframes driftNW { 0%,100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(-18px, -14px) rotate(3deg); } }
+    @keyframes driftNE { 0%,100% { transform: translate(0, 0) rotate(5deg); } 50% { transform: translate(18px, -16px) rotate(-3deg); } }
+    @keyframes driftSW { 0%,100% { transform: translate(0, 0) rotate(3deg); } 50% { transform: translate(-16px, 16px) rotate(-5deg); } }
+    @keyframes driftSE { 0%,100% { transform: translate(0, 0) rotate(-5deg); } 50% { transform: translate(16px, 14px) rotate(4deg); } }
+    @keyframes floatBob { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.04); } }
+    @keyframes spinDrift { 0%,100% { transform: rotate(0deg) translate(0,0); } 50% { transform: rotate(18deg) translate(10px,-10px); } }
+
+    .anim-nw { animation: driftNW 9s ease-in-out infinite; }
+    .anim-ne { animation: driftNE 10.5s ease-in-out infinite; }
+    .anim-sw { animation: driftSW 11s ease-in-out infinite; }
+    .anim-se { animation: driftSE 9.5s ease-in-out infinite; }
+    .anim-bob { animation: floatBob 7.5s ease-in-out infinite; }
+    .anim-spin { animation: spinDrift 12s ease-in-out infinite; }
+
+    @media (max-width: 900px) {
+      .floater.hide-mobile { display: none; }
+    }
+
+    .auth-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 250, 242, 0.97);
+      color: #2c1914;
+      border-radius: 18px;
+      padding: 26px 26px 22px;
+      border: 2px solid #e69d1e;
+      box-shadow: 0 22px 54px rgba(44, 25, 20, 0.28);
     }
     .auth-kicker {
       font-family: var(--font-script);
@@ -1781,6 +1882,55 @@
       border: 1.5px solid #d9c2a6;
       background: #fff;
       color: #2c1914;
+      width: 100%;
+    }
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap input {
+      padding-right: 40px;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: #6b4238;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eye-btn:hover { color: #b83c32; }
+    .auth-link-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+    .auth-text-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f6b53;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .reset-inbox-banner {
+      background: #eef8f3;
+      border: 1.5px solid #1f6b53;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #183a2d;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      display: none;
     }
     .auth-submit {
       width: 100%;
@@ -1981,33 +2131,148 @@
     </div>
   </header>
 
-  <!-- Sign In / Register Overlay -->
+  <!-- Sign In / Register / Forgot Password Overlay -->
   <div class="auth-overlay no-print" id="authOverlay">
+    <!-- Vibrant moving stickers, quotes, consistency & brain/mind-map canvas -->
+    <div class="auth-bg-floaters" aria-hidden="true">
+      <!-- Top-left: Brain & Mind Map SVG -->
+      <div class="floater f-card anim-nw" style="top:5%;left:4%;max-width:230px;border-color:#1f6b53;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1f6b53;margin-bottom:4px;">✦ Brain &amp; Mind Map</div>
+        <svg viewBox="0 0 210 105" style="width:195px;height:96px;display:block;">
+          <line x1="105" y1="52" x2="36" y2="22" stroke="#b83c32" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="105" y1="52" x2="174" y2="22" stroke="#1d5d73" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="105" y1="52" x2="36" y2="86" stroke="#e69d1e" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="105" y1="52" x2="174" y2="86" stroke="#d95d84" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <rect x="74" y="36" width="62" height="32" rx="16" fill="#1f6b53"/>
+          <text x="105" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🧠 FOCUS</text>
+          <rect x="6" y="8" width="56" height="22" rx="11" fill="#b83c32"/>
+          <text x="34" y="23" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">GOALS</text>
+          <rect x="148" y="8" width="56" height="22" rx="11" fill="#1d5d73"/>
+          <text x="176" y="23" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">HABITS</text>
+          <rect x="6" y="75" width="56" height="22" rx="11" fill="#e69d1e"/>
+          <text x="34" y="90" text-anchor="middle" fill="#2c1914" font-size="9.5" font-weight="700">IDEAS</text>
+          <rect x="148" y="75" width="56" height="22" rx="11" fill="#d95d84"/>
+          <text x="176" y="90" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">MOOD</text>
+        </svg>
+      </div>
+
+      <!-- Top-center-left sticker -->
+      <div class="floater f-sticker anim-se hide-mobile" style="top:8%;left:27%;background:#e69d1e;color:#2c1914;">
+        ✿ Bloom in 2027
+      </div>
+
+      <!-- Top-right: Consistency Streak Card -->
+      <div class="floater f-card anim-ne" style="top:6%;right:4%;border-color:#b83c32;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#b83c32;">🔥 Consistency Streak</div>
+        <div class="f-streak-dots">
+          <span style="background:#b83c32;">M</span>
+          <span style="background:#e69d1e;color:#2c1914;">T</span>
+          <span style="background:#1f6b53;">W</span>
+          <span style="background:#1d5d73;">T</span>
+          <span style="background:#d95d84;">F</span>
+          <span style="background:#7d74cc;">S</span>
+          <span style="background:#2f6b4f;">S</span>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#6b4238;margin-top:4px;">1% better every day ✓</div>
+      </div>
+
+      <!-- Mid-left Quote -->
+      <div class="floater f-card f-quote anim-sw hide-mobile" style="top:44%;left:3.5%;border-color:#d95d84;">
+        “Little steps, every single day.”
+        <small>consistency builds magic ✦</small>
+      </div>
+
+      <!-- Mid-right Productivity Sticker -->
+      <div class="floater f-card anim-bob hide-mobile" style="top:40%;right:4%;border-color:#1d5d73;max-width:205px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1d5d73;">⚡ Productivity</div>
+        <div style="font-size:12px;font-weight:700;margin-top:4px;">☑ Top 3 Priorities</div>
+        <div style="font-size:11.5px;color:#6b4238;margin-top:2px;">☑ Deep Work • ☑ Hydrate</div>
+      </div>
+
+      <!-- Bottom-left sticker & quote -->
+      <div class="floater f-sticker anim-se" style="bottom:8%;left:5%;background:#b83c32;color:#fff7e6;">
+        ✦ You Got This!
+      </div>
+      <div class="floater f-sticker anim-nw hide-mobile" style="bottom:17%;left:15%;background:#1f6b53;color:#fff7e6;">
+        ☕ Pause &amp; Recharge
+      </div>
+
+      <!-- Bottom-right quote & stickers -->
+      <div class="floater f-card f-quote anim-ne" style="bottom:6%;right:5%;border-color:#e69d1e;">
+        “Dream big. Track small. Celebrate wins.”
+        <small>your bright 2027 ✿</small>
+      </div>
+      <div class="floater f-sticker anim-sw hide-mobile" style="bottom:20%;right:14%;background:#d95d84;color:#fff7e6;">
+        ★ Focus Mode On
+      </div>
+
+      <!-- Floating sparkles & lotus stars moving independently -->
+      <div class="floater anim-spin" style="top:24%;left:19%;font-size:24px;color:#e69d1e;">✦</div>
+      <div class="floater anim-bob" style="top:22%;right:22%;font-size:26px;color:#d95d84;">✿</div>
+      <div class="floater anim-spin" style="bottom:28%;left:8%;font-size:22px;color:#1d5d73;">✺</div>
+      <div class="floater anim-nw" style="bottom:28%;right:7%;font-size:24px;color:#1f6b53;">✦</div>
+    </div>
+
     <div class="auth-card">
       <div class="auth-kicker">2027 Tracker Notebook</div>
       <div class="auth-title">Welcome Back ✦</div>
-      <div class="auth-tabs">
+      <div class="auth-tabs" id="authTabs">
         <button type="button" id="tabLogin" class="active">Sign In</button>
         <button type="button" id="tabRegister">Create Account</button>
       </div>
+
       <form id="authForm">
         <div class="auth-field" id="nameFieldWrap" style="display:none;">
           <label for="authName">Your Name</label>
           <input type="text" id="authName" placeholder="e.g. Ananya" />
         </div>
         <div class="auth-field">
-          <label for="authLoginId">Login ID</label>
-          <input type="text" id="authLoginId" placeholder="e.g. ananya or admin" required />
+          <label for="authLoginId">Email ID</label>
+          <input type="email" id="authLoginId" placeholder="you@example.com" required />
         </div>
-        <div class="auth-field">
+        <div class="auth-field" id="passFieldWrap">
           <label for="authPassword">Password</label>
-          <input type="password" id="authPassword" placeholder="Enter password" required />
+          <div class="pass-wrap">
+            <input type="password" id="authPassword" placeholder="Enter password" required />
+            <button type="button" class="eye-btn" data-toggle-pass="authPassword" aria-label="Show or hide password"></button>
+          </div>
+        </div>
+        <div class="auth-link-row" id="forgotLinkRow">
+          <button type="button" class="auth-text-btn" id="forgotPassBtn">Forgot password?</button>
         </div>
         <div class="auth-error" id="authError"></div>
         <button type="submit" class="auth-submit" id="authSubmitBtn">Sign In</button>
       </form>
+
+      <!-- Forgot Password / Reset Form -->
+      <form id="resetPassForm" style="display:none;">
+        <div class="reset-inbox-banner" id="resetInboxBanner"></div>
+        <div class="auth-field">
+          <label for="resetEmailInput">Registered Email ID</label>
+          <input type="email" id="resetEmailInput" placeholder="you@example.com" required />
+        </div>
+        <div id="resetStep2" style="display:none;">
+          <div class="auth-field">
+            <label for="resetCodeInput">6-Digit Reset Code</label>
+            <input type="text" id="resetCodeInput" placeholder="Enter 6-digit code" maxlength="6" />
+          </div>
+          <div class="auth-field">
+            <label for="resetNewPass">New Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="resetNewPass" placeholder="Create new password" />
+              <button type="button" class="eye-btn" data-toggle-pass="resetNewPass" aria-label="Show or hide new password"></button>
+            </div>
+          </div>
+        </div>
+        <div class="auth-error" id="resetError"></div>
+        <button type="submit" class="auth-submit" id="resetSubmitBtn">Send Password Reset Email</button>
+        <div class="auth-link-row" style="margin-top:10px;justify-content:center;">
+          <button type="button" class="auth-text-btn" id="backToLoginBtn">← Back to Sign In</button>
+        </div>
+      </form>
+
       <div class="auth-note">
-        <strong>Admin Access:</strong> ID <code>admin</code> &bull; Password <code>admin2027</code><br />
+        <strong>Admin:</strong> <code>admin@trackernotebook.app</code> &bull; Password <code>admin2027</code><br />
         Admin can view &amp; manage every user's notebook.
       </div>
     </div>
@@ -2025,7 +2290,7 @@
         <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:#6b4238;">Add New User</div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
           <input type="text" id="newUName" placeholder="Name" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
-          <input type="text" id="newUId" placeholder="Login ID" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
+          <input type="email" id="newUId" placeholder="Email ID" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
           <input type="password" id="newUPass" placeholder="Password" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
         </div>
         <button type="submit" class="auth-submit" style="padding:7px;font-size:12px;">Create User</button>
@@ -3089,13 +3354,25 @@
       return (h >>> 0).toString(16);
     }
 
+    const ADMIN_EMAIL = "admin@trackernotebook.app";
+
     function getUsers() {
       let users = [];
       try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch (e) {}
-      if (!Array.isArray(users) || !users.some(u => u.id === "admin")) {
-        users = [{ id: "admin", name: "Admin", pass: simpleHash("admin2027"), role: "admin" }, ...(Array.isArray(users) ? users : [])];
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      if (!Array.isArray(users)) users = [];
+      // Migrate legacy "admin" ID to email ID
+      const oldAdmin = users.find(u => u.id === "admin");
+      if (oldAdmin) {
+        oldAdmin.id = ADMIN_EMAIL;
+        const oldData = localStorage.getItem(USER_DATA_PREFIX + "admin");
+        if (oldData && !localStorage.getItem(USER_DATA_PREFIX + ADMIN_EMAIL)) {
+          localStorage.setItem(USER_DATA_PREFIX + ADMIN_EMAIL, oldData);
+        }
       }
+      if (!users.some(u => u.id === ADMIN_EMAIL)) {
+        users.unshift({ id: ADMIN_EMAIL, name: "Admin", pass: simpleHash("admin2027"), role: "admin" });
+      }
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
       return users;
     }
 
@@ -3104,15 +3381,14 @@
     }
 
     function activeStorageKey() {
-      return USER_DATA_PREFIX + (authState.viewingId || "admin");
+      return USER_DATA_PREFIX + (authState.viewingId || ADMIN_EMAIL);
     }
 
     function loadStore() {
       try {
-        // Migrate legacy v1 data into admin if present
         const legacy = localStorage.getItem("tracker2027_digital_v1");
-        if (legacy && !localStorage.getItem(USER_DATA_PREFIX + "admin")) {
-          localStorage.setItem(USER_DATA_PREFIX + "admin", legacy);
+        if (legacy && !localStorage.getItem(USER_DATA_PREFIX + ADMIN_EMAIL)) {
+          localStorage.setItem(USER_DATA_PREFIX + ADMIN_EMAIL, legacy);
         }
         return JSON.parse(localStorage.getItem(activeStorageKey()) || "{}") || {};
       } catch (e) {
@@ -3578,25 +3854,108 @@
 
     /* ===== AUTH & ADMIN WORKSPACE ===== */
     let authMode = "login";
+    let pendingReset = null;
     const authOverlay = document.getElementById("authOverlay");
     const authForm = document.getElementById("authForm");
+    const resetPassForm = document.getElementById("resetPassForm");
     const authError = document.getElementById("authError");
+    const resetError = document.getElementById("resetError");
+
+    const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+    document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+      btn.innerHTML = EYE_OPEN_SVG;
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePass);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      });
+    });
 
     document.getElementById("tabLogin").addEventListener("click", () => {
       authMode = "login";
+      authForm.style.display = "block";
+      resetPassForm.style.display = "none";
       document.getElementById("tabLogin").classList.add("active");
       document.getElementById("tabRegister").classList.remove("active");
       document.getElementById("nameFieldWrap").style.display = "none";
+      document.getElementById("forgotLinkRow").style.display = "flex";
       document.getElementById("authSubmitBtn").textContent = "Sign In";
       authError.textContent = "";
     });
     document.getElementById("tabRegister").addEventListener("click", () => {
       authMode = "register";
+      authForm.style.display = "block";
+      resetPassForm.style.display = "none";
       document.getElementById("tabRegister").classList.add("active");
       document.getElementById("tabLogin").classList.remove("active");
       document.getElementById("nameFieldWrap").style.display = "flex";
+      document.getElementById("forgotLinkRow").style.display = "none";
       document.getElementById("authSubmitBtn").textContent = "Create Account & Open Notebook";
       authError.textContent = "";
+    });
+
+    document.getElementById("forgotPassBtn").addEventListener("click", () => {
+      authForm.style.display = "none";
+      resetPassForm.style.display = "block";
+      document.getElementById("authTabs").style.display = "none";
+      document.getElementById("resetStep2").style.display = "none";
+      document.getElementById("resetInboxBanner").style.display = "none";
+      document.getElementById("resetSubmitBtn").textContent = "Send Password Reset Email";
+      resetError.textContent = "";
+      pendingReset = null;
+    });
+
+    document.getElementById("backToLoginBtn").addEventListener("click", () => {
+      resetPassForm.style.display = "none";
+      authForm.style.display = "block";
+      document.getElementById("authTabs").style.display = "grid";
+      resetError.textContent = "";
+      pendingReset = null;
+    });
+
+    resetPassForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("resetEmailInput").value.trim().toLowerCase();
+      const users = getUsers();
+
+      if (!pendingReset) {
+        const user = users.find(u => u.id === email);
+        if (!user) {
+          resetError.textContent = "No account found with that Email ID.";
+          return;
+        }
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        pendingReset = { email, code };
+        resetError.textContent = "";
+        const banner = document.getElementById("resetInboxBanner");
+        banner.style.display = "block";
+        banner.innerHTML = `<strong>✉ Reset Email Prepared for ${email}</strong><br/>Verification Code: <code style="font-size:13px;font-weight:700;background:#fff;padding:1px 6px;border-radius:4px;">${code}</code><br/><span style="opacity:0.75;">(Static browser mode: enter this code below to reset your password.)</span>`;
+        document.getElementById("resetStep2").style.display = "block";
+        document.getElementById("resetSubmitBtn").textContent = "Verify Code & Update Password";
+      } else {
+        const codeEntered = document.getElementById("resetCodeInput").value.trim();
+        const newPass = document.getElementById("resetNewPass").value;
+        if (codeEntered !== pendingReset.code) {
+          resetError.textContent = "Invalid 6-digit reset code.";
+          return;
+        }
+        if (!newPass || newPass.length < 4) {
+          resetError.textContent = "Please enter a new password (at least 4 characters).";
+          return;
+        }
+        const user = users.find(u => u.id === pendingReset.email);
+        if (user) {
+          user.pass = simpleHash(newPass);
+          saveUsers(users);
+          authState.viewingId = user.id;
+          resetPassForm.reset();
+          document.getElementById("backToLoginBtn").click();
+          enterSession(user.id);
+        }
+      }
     });
 
     function enterSession(userId) {
@@ -3682,7 +4041,7 @@
           </div>
           <div style="display:flex;gap:5px;">
             <button type="button" onclick="openUserNotebook('${u.id}')">Open Notebook</button>
-            ${u.id !== "admin" ? `<button type="button" class="danger" onclick="deleteUserAccount('${u.id}')">Delete</button>` : ""}
+            ${u.id !== ADMIN_EMAIL ? `<button type="button" class="danger" onclick="deleteUserAccount('${u.id}')">Delete</button>` : ""}
           </div>
         </div>
       `).join("");
