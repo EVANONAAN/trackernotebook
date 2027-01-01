@@ -1516,6 +1516,367 @@
       font-weight: 700;
     }
 
+    /* ===== INTEGRATED COVER & INSIDE-COVER STYLES (SINGLE ACTIVE THEME) ===== */
+    .cover-theme-terracotta {
+      --c-bg: #b83c32; --c-deep: #8f2a22; --c-b1: #e69d1e; --c-b2: #1f6b53;
+      --c-b3: #d95d84; --c-b4: #1d5d73; --c-cream: #fff7e6; --c-cream-soft: #fdecd0;
+      --c-ink: #2c1914; --c-muted: #6b4238;
+    }
+    .cover-theme-peacock {
+      --c-bg: #155c6b; --c-deep: #0f424d; --c-b1: #e8a428; --c-b2: #cf456e;
+      --c-b3: #d85a3a; --c-b4: #3f8f66; --c-cream: #fff8eb; --c-cream-soft: #f7ebd4;
+      --c-ink: #172e34; --c-muted: #3e646e;
+    }
+    .cover-theme-busgreen {
+      --c-bg: #1f6143; --c-deep: #154530; --c-b1: #e8a825; --c-b2: #c44438;
+      --c-b3: #d65a86; --c-b4: #246f85; --c-cream: #fff9ec; --c-cream-soft: #f6ecd6;
+      --c-ink: #182b22; --c-muted: #426352;
+    }
+    .cover-theme-rani {
+      --c-bg: #b33262; --c-deep: #852046; --c-b1: #f0ad26; --c-b2: #1f7069;
+      --c-b3: #e06a3b; --c-b4: #3a4f8a; --c-cream: #fff7ee; --c-cream-soft: #fceadb;
+      --c-ink: #331622; --c-muted: #724055;
+    }
+
+    .page.cover-sheet {
+      padding: 0 !important;
+      background: var(--c-bg);
+    }
+    .page.cover-sheet.blank-inside {
+      background: var(--c-cream);
+    }
+    .page.cover-sheet::after,
+    .page.cover-sheet .page-number,
+    .page.cover-sheet .page-meta {
+      display: none !important;
+    }
+    @media screen {
+      .page.cover-sheet.front-cover::before {
+        content: ""; position: absolute; top: 12mm; bottom: 12mm; left: 8mm; width: 4mm;
+        background-image: radial-gradient(circle, rgba(255,255,255,0.52) 1.4mm, transparent 1.6mm);
+        background-size: 4mm 10mm; background-repeat: repeat-y; pointer-events: none; z-index: 30;
+      }
+      .page.cover-sheet.back-cover::before {
+        content: ""; position: absolute; top: 12mm; bottom: 12mm; right: 8mm; width: 4mm;
+        background-image: radial-gradient(circle, rgba(255,255,255,0.52) 1.4mm, transparent 1.6mm);
+        background-size: 4mm 10mm; background-repeat: repeat-y; pointer-events: none; z-index: 30;
+      }
+      .page.cover-sheet.blank-inside::before { display: none; }
+    }
+    .cover-art-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+    }
+    .cover-content {
+      position: relative; z-index: 10; width: 100%; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    }
+    .cover-sheet.front-cover .cover-content { padding: 18mm 18mm 16mm 24mm; }
+    .cover-sheet.back-cover .cover-content  { padding: 20mm 24mm 18mm 18mm; }
+    .cover-ribbon {
+      background: var(--c-cream); color: var(--c-deep); border: 0.7mm solid var(--c-b1);
+      padding: 2mm 6.5mm; border-radius: 999px; font-size: 8pt; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase; box-shadow: 0 2mm 0 rgba(0,0,0,0.14);
+    }
+    .cover-plaque {
+      width: 132mm; background: var(--c-cream); border: 1.2mm solid var(--c-b1); border-radius: 6mm;
+      padding: 11mm 9mm 10mm;
+      box-shadow: 0 0 0 2.2mm var(--c-deep), 0 0 0 3.2mm var(--c-cream-soft), 0 4mm 0 rgba(0,0,0,0.18);
+    }
+    .cover-kicker { font-family: var(--font-script); font-size: 21pt; font-weight: 700; color: var(--c-b2); margin-bottom: 1.5mm; line-height: 1.1; }
+    .cover-year { font-family: var(--font-display); font-size: 56pt; font-weight: 700; line-height: 0.94; color: var(--c-ink); letter-spacing: 0.04em; }
+    .cover-title { font-family: var(--font-display); font-style: italic; font-size: 28pt; font-weight: 700; line-height: 1.06; color: var(--c-bg); margin-top: 2mm; }
+    .cover-divider { display: flex; align-items: center; justify-content: center; gap: 3mm; margin: 5mm auto 4.5mm; color: var(--c-b1); font-size: 11pt; }
+    .cover-divider::before, .cover-divider::after { content: ""; width: 24mm; height: 0.7mm; background: var(--c-b1); border-radius: 999px; }
+    .cover-sub { font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; color: var(--c-muted); text-transform: uppercase; }
+    .cover-dots { display: flex; justify-content: center; gap: 2.6mm; margin-top: 5.5mm; }
+    .cover-dots span { width: 3.8mm; height: 3.8mm; border-radius: 50%; border: 0.35mm solid rgba(0,0,0,0.12); }
+    .cover-owner-card {
+      width: 132mm; background: var(--c-cream); border: 0.8mm solid var(--c-b1); border-radius: 4mm;
+      padding: 4.5mm 6mm; display: grid; grid-template-columns: 1fr 24mm; gap: 4mm 6mm;
+      text-align: left; box-shadow: 0 2.5mm 0 rgba(0,0,0,0.16);
+    }
+    .cover-owner-field { display: flex; flex-direction: column; gap: 2mm; }
+    .cover-owner-label { font-size: 6.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-bg); }
+    .cover-owner-line { border-bottom: 0.45mm solid var(--c-muted); min-height: 5.5mm; font-size: 8.5pt; color: var(--c-ink); padding: 0 1mm; }
+    .cover-medallion {
+      width: 124mm; background: var(--c-cream); border: 1.2mm solid var(--c-b1); border-radius: 8mm; padding: 11mm 10mm;
+      box-shadow: 0 0 0 2.2mm var(--c-deep), 0 0 0 3.2mm var(--c-cream-soft), 0 4mm 0 rgba(0,0,0,0.18);
+    }
+    .cover-crest { width: 46mm; height: 34mm; margin: 0 auto 4mm; display: block; }
+    .cover-quote { font-family: var(--font-display); font-style: italic; font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--c-ink); margin-bottom: 3mm; }
+    .cover-script { font-family: var(--font-script); font-size: 20pt; font-weight: 700; color: var(--c-bg); margin-bottom: 5mm; }
+    .cover-bottom-stamp {
+      background: var(--c-cream); color: var(--c-muted); border: 0.65mm solid var(--c-b1);
+      padding: 2.4mm 7mm; border-radius: 999px; font-size: 7pt; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 2mm 0 rgba(0,0,0,0.14);
+    }
+
+    /* ===== REALISTIC 3D PAPER PAGE-TURN VIEW ===== */
+    .pages-container.book-view {
+      perspective: 2400px;
+      padding-bottom: 84px;
+      min-height: calc(100vh - 90px);
+      position: relative;
+    }
+    .pages-container.book-view .page {
+      display: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .pages-container.book-view .page.is-active {
+      display: flex;
+      z-index: 5;
+      box-shadow: -6px 10px 28px rgba(0, 0, 0, 0.22), 2px 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .pages-container.book-view .page.turn-next-in {
+      animation: pageTurnNextIn 0.56s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      transform-origin: left center;
+    }
+    .pages-container.book-view .page.turn-prev-in {
+      animation: pageTurnPrevIn 0.56s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      transform-origin: left center;
+    }
+    @keyframes pageTurnNextIn {
+      0%   { transform: rotateY(42deg) translateX(28px) scale(0.97); opacity: 0.35; filter: brightness(0.92); }
+      45%  { transform: rotateY(-6deg) translateX(-4px) scale(1.005); opacity: 0.96; filter: brightness(1.02); }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes pageTurnPrevIn {
+      0%   { transform: rotateY(-48deg) translateX(-28px) scale(0.97); opacity: 0.35; filter: brightness(0.92); }
+      45%  { transform: rotateY(5deg) translateX(4px) scale(1.005); opacity: 0.96; filter: brightness(1.02); }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; filter: brightness(1); }
+    }
+
+    /* Floating bottom page-turn bar */
+    .book-nav {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(24, 19, 17, 0.94);
+      color: #fff7e6;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(230, 157, 30, 0.45);
+      backdrop-filter: blur(8px);
+    }
+    body.is-book-view .book-nav {
+      display: flex;
+    }
+    .book-nav button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #2f2723;
+      color: #fff;
+      cursor: pointer;
+    }
+    .book-nav button:hover:not(:disabled) {
+      background: #e69d1e;
+      color: #1c1308;
+      border-color: #e69d1e;
+    }
+    .book-nav button:disabled { opacity: 0.4; cursor: default; }
+    .book-nav select {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #2a221f;
+      color: #f7e4be;
+      border: 1px solid rgba(255,255,255,0.2);
+      max-width: 220px;
+    }
+
+    /* ===== AUTH OVERLAY & ADMIN MODAL ===== */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: linear-gradient(135deg, #2b1d19 0%, #4b241d 48%, #1d4235 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-overlay.hidden { display: none; }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff9ef;
+      color: #2c1914;
+      border-radius: 16px;
+      padding: 28px 26px 24px;
+      border: 2px solid #e69d1e;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .auth-kicker {
+      font-family: var(--font-script);
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f6b53;
+      text-align: center;
+    }
+    .auth-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 700;
+      color: #b83c32;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f2e5d2;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .auth-tabs button {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #6b4238;
+      cursor: pointer;
+    }
+    .auth-tabs button.active {
+      background: #b83c32;
+      color: #fff;
+    }
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .auth-field label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b4238;
+    }
+    .auth-field input {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c2a6;
+      background: #fff;
+      color: #2c1914;
+    }
+    .auth-submit {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: #b83c32;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .auth-submit:hover { background: #9c3027; }
+    .auth-error {
+      font-size: 12px;
+      font-weight: 600;
+      color: #b83c32;
+      margin-bottom: 8px;
+      min-height: 16px;
+    }
+    .auth-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #dcc8af;
+      font-size: 11.5px;
+      color: #6b4238;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Admin User Management Modal */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      background: rgba(20, 14, 12, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .admin-modal.open { display: flex; }
+    .admin-card {
+      width: 100%;
+      max-width: 480px;
+      background: #fff9ef;
+      color: #2c1914;
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 2px solid #e69d1e;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.4);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .admin-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: #b83c32;
+      margin-bottom: 10px;
+    }
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e6d5be;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .user-row button {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #d4bfa4;
+      background: #f8eedf;
+      color: #2c1914;
+      cursor: pointer;
+    }
+    .user-row button.danger {
+      background: #fbe4e2;
+      color: #a62c22;
+      border-color: #eab3ae;
+    }
+
     /* ===== PRINT RULES ===== */
     @page {
       size: A4 portrait;
@@ -1526,16 +1887,27 @@
       body {
         background: #ffffff;
       }
-      .no-print {
+      .no-print,
+      .auth-overlay,
+      .admin-modal,
+      .book-nav {
         display: none !important;
       }
-      .pages-container {
-        padding: 0;
-        gap: 0;
-        display: block;
+      .pages-container,
+      .pages-container.book-view {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+        perspective: none !important;
+        min-height: 0 !important;
+      }
+      .pages-container.book-view .page {
+        display: flex !important;
+        transform: none !important;
+        animation: none !important;
       }
       .page {
-        box-shadow: none;
+        box-shadow: none !important;
         margin: 0;
         border: none;
       }
@@ -1562,9 +1934,19 @@
         <option value="mon" selected>Week Starts: Monday</option>
         <option value="sun">Week Starts: Sunday</option>
       </select>
-      <select id="colorThemeSelect" aria-label="Color theme">
-        <option value="color" selected>Palette: Madras Heritage Indie</option>
-        <option value="mono">Palette: Minimal B&amp;W</option>
+      <select id="coverThemeSelect" aria-label="Cover theme">
+        <option value="terracotta" selected>Cover: Terracotta &amp; Marigold</option>
+        <option value="peacock">Cover: Peacock Teal &amp; Lotus</option>
+        <option value="busgreen">Cover: Madras Bus Green &amp; Brass</option>
+        <option value="rani">Cover: Rani Pink &amp; Turmeric</option>
+      </select>
+      <select id="colorThemeSelect" aria-label="Interior theme">
+        <option value="color" selected>Interior: Madras Heritage Indie</option>
+        <option value="mono">Interior: Minimal B&amp;W</option>
+      </select>
+      <select id="viewModeSelect" aria-label="View mode">
+        <option value="book" selected>View: Book (Page Turn)</option>
+        <option value="scroll">View: Scroll All Pages</option>
       </select>
       <select id="gridToneSelect" aria-label="Grid tone">
         <option value="light" selected>Grid: Light</option>
@@ -1576,7 +1958,12 @@
       <button type="button" id="exportBtn" title="Download backup JSON">Export</button>
       <button type="button" id="importBtn" title="Restore backup JSON">Import</button>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
-      <button type="button" id="resetBtn" title="Clear all saved entries">Reset</button>
+      <button type="button" id="resetBtn" title="Clear current user's entries">Reset</button>
+      <span class="toolbar-divider"></span>
+      <span class="save-pill" id="userBadge" style="background:rgba(230,157,30,0.2);color:#f5dfb2;">User</span>
+      <select id="adminUserSwitch" aria-label="Admin switch user notebook" style="display:none;"></select>
+      <button type="button" id="manageUsersBtn" style="display:none;">Users</button>
+      <button type="button" id="logoutBtn">Sign Out</button>
       <span class="save-pill" id="saveStatus">✓ Auto-saved</span>
       <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
     </div>
@@ -1594,7 +1981,66 @@
     </div>
   </header>
 
-  <main class="pages-container" id="pagesContainer"></main>
+  <!-- Sign In / Register Overlay -->
+  <div class="auth-overlay no-print" id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-kicker">2027 Tracker Notebook</div>
+      <div class="auth-title">Welcome Back ✦</div>
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="active">Sign In</button>
+        <button type="button" id="tabRegister">Create Account</button>
+      </div>
+      <form id="authForm">
+        <div class="auth-field" id="nameFieldWrap" style="display:none;">
+          <label for="authName">Your Name</label>
+          <input type="text" id="authName" placeholder="e.g. Ananya" />
+        </div>
+        <div class="auth-field">
+          <label for="authLoginId">Login ID</label>
+          <input type="text" id="authLoginId" placeholder="e.g. ananya or admin" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Enter password" required />
+        </div>
+        <div class="auth-error" id="authError"></div>
+        <button type="submit" class="auth-submit" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div class="auth-note">
+        <strong>Admin Access:</strong> ID <code>admin</code> &bull; Password <code>admin2027</code><br />
+        Admin can view &amp; manage every user's notebook.
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin User Management Modal -->
+  <div class="admin-modal no-print" id="adminModal">
+    <div class="admin-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Manage Users</h3>
+        <button type="button" id="closeAdminBtn" style="padding:4px 10px;border-radius:6px;border:1px solid #d4bfa4;background:#fff;cursor:pointer;font-weight:700;">✕</button>
+      </div>
+      <div class="user-list" id="adminUserList"></div>
+      <form id="adminCreateForm" style="border-top:1px dashed #dcc8af;padding-top:12px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:#6b4238;">Add New User</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+          <input type="text" id="newUName" placeholder="Name" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
+          <input type="text" id="newUId" placeholder="Login ID" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
+          <input type="password" id="newUPass" placeholder="Password" required style="padding:6px 8px;border-radius:6px;border:1px solid #d9c2a6;" />
+        </div>
+        <button type="submit" class="auth-submit" style="padding:7px;font-size:12px;">Create User</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="pages-container book-view" id="pagesContainer"></main>
+
+  <!-- Floating Page-Turn Navigation -->
+  <nav class="book-nav no-print" id="bookNav" aria-label="Notebook page navigation">
+    <button type="button" id="prevPageBtn">‹ Prev</button>
+    <select id="pageJumpSelect" aria-label="Jump to page"></select>
+    <button type="button" id="nextPageBtn">Next ›</button>
+  </nav>
 
   <script>
     const YEAR = 2027;
@@ -2360,15 +2806,230 @@
       return wrapPage(pageNum, minimal ? "General Notes" : "Notes & Sketches", html, palette, minimal ? "page-bw" : "");
     }
 
+    /* ===== INTEGRATED COVER PAGES (SINGLE ACTIVE THEME) ===== */
+    const COVER_DOTS = {
+      terracotta: ["#b83c32", "#e69d1e", "#1f6b53", "#d95d84", "#1d5d73", "#c4742d"],
+      peacock: ["#155c6b", "#e8a428", "#cf456e", "#d85a3a", "#3f8f66", "#344c7a"],
+      busgreen: ["#1f6143", "#e8a825", "#c44438", "#d65a86", "#246f85", "#8c4f6e"],
+      rani: ["#b33262", "#f0ad26", "#1f7069", "#e06a3b", "#3a4f8a", "#5f8c3e"]
+    };
+
+    function renderFrontCoverPage(themeId) {
+      const dots = (COVER_DOTS[themeId] || COVER_DOTS.terracotta)
+        .map(c => `<span style="background:${c};"></span>`).join("");
+      return `
+        <section class="page cover-sheet front-cover cover-theme-${themeId}" data-page="fc" data-label="Front Cover">
+          <svg class="cover-art-svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="fcTile" width="30" height="30" patternUnits="userSpaceOnUse">
+                <rect width="30" height="30" fill="var(--c-bg)" />
+                <polygon points="15,2 28,15 15,28 2,15" fill="var(--c-deep)" opacity="0.45" />
+                <circle cx="15" cy="15" r="4.5" fill="var(--c-b1)" opacity="0.30" />
+                <circle cx="0" cy="0" r="2.2" fill="var(--c-cream)" opacity="0.24" />
+                <circle cx="30" cy="0" r="2.2" fill="var(--c-cream)" opacity="0.24" />
+                <circle cx="0" cy="30" r="2.2" fill="var(--c-cream)" opacity="0.24" />
+                <circle cx="30" cy="30" r="2.2" fill="var(--c-cream)" opacity="0.24" />
+              </pattern>
+              <pattern id="fcCheck" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="var(--c-b1)" />
+                <rect width="6" height="12" fill="var(--c-b2)" opacity="0.55" />
+                <rect width="12" height="6" fill="var(--c-b3)" opacity="0.45" />
+                <line x1="0" y1="3" x2="12" y2="3" stroke="var(--c-cream)" stroke-width="0.6" opacity="0.65" />
+                <line x1="3" y1="0" x2="3" y2="12" stroke="var(--c-cream)" stroke-width="0.6" opacity="0.65" />
+              </pattern>
+            </defs>
+            <rect width="210" height="297" fill="url(#fcTile)" />
+            <rect x="14" y="0" width="196" height="12" fill="var(--c-b2)" />
+            <rect x="14" y="12" width="196" height="4" fill="var(--c-b1)" />
+            <rect x="14" y="16" width="196" height="2.2" fill="var(--c-cream)" opacity="0.88" />
+            <rect x="14" y="285" width="196" height="12" fill="var(--c-b2)" />
+            <rect x="14" y="281" width="196" height="4" fill="var(--c-b1)" />
+            <rect x="14" y="278.8" width="196" height="2.2" fill="var(--c-cream)" opacity="0.88" />
+            <rect x="0" y="0" width="14" height="297" fill="url(#fcCheck)" />
+            <rect x="14" y="0" width="2" height="297" fill="var(--c-cream)" opacity="0.92" />
+            <g transform="translate(182,42)">
+              <circle r="22" fill="var(--c-b4)" opacity="0.9" />
+              <circle r="17" fill="var(--c-b1)" opacity="0.95" />
+              <g fill="var(--c-cream)">
+                <ellipse rx="4" ry="11" cy="-9" /><ellipse rx="4" ry="11" cy="9" />
+                <ellipse rx="11" ry="4" cx="-9" /><ellipse rx="11" ry="4" cx="9" />
+              </g>
+              <circle r="6" fill="var(--c-b3)" />
+            </g>
+            <g transform="translate(42,46)">
+              <circle r="16" fill="var(--c-b3)" opacity="0.92" />
+              <circle r="11" fill="var(--c-b1)" /><circle r="5" fill="var(--c-cream)" />
+            </g>
+            <g transform="translate(44,248)">
+              <circle r="21" fill="var(--c-b2)" opacity="0.95" />
+              <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="var(--c-b1)" />
+              <circle r="6" fill="var(--c-cream)" />
+            </g>
+            <g transform="translate(184,244)">
+              <circle r="20" fill="var(--c-b3)" opacity="0.95" />
+              <g fill="var(--c-cream)"><circle cy="-10" r="5" /><circle cx="9.5" cy="-3" r="5" /><circle cx="6" cy="8" r="5" /><circle cx="-6" cy="8" r="5" /><circle cx="-9.5" cy="-3" r="5" /></g>
+              <circle r="5.5" fill="var(--c-b1)" />
+            </g>
+          </svg>
+          <div class="cover-content">
+            <div class="cover-ribbon">✦ Annual Edition • A4 ✦</div>
+            <div class="cover-plaque">
+              <div class="cover-kicker">goals, habits &amp; bright days</div>
+              <div class="cover-year">2027</div>
+              <h1 class="cover-title">Tracker<br />Notebook</h1>
+              <div class="cover-divider">✿</div>
+              <p class="cover-sub">Goals &bull; Habits &bull; Monthly Logs &bull; Notes</p>
+              <div class="cover-dots">${dots}</div>
+            </div>
+            <div class="cover-owner-card">
+              <div class="cover-owner-field">
+                <span class="cover-owner-label">Belongs To</span>
+                <span class="cover-owner-line" data-cover-field="owner"></span>
+              </div>
+              <div class="cover-owner-field">
+                <span class="cover-owner-label">Vol.</span>
+                <span class="cover-owner-line" data-cover-field="vol"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInsideCoverPage(themeId, isFront) {
+      const checkId = isFront ? "icFrontCheck" : "icBackCheck";
+      const pageKey = isFront ? "ifc" : "ibc";
+      const label = isFront ? "Inside Front Cover" : "Inside Back Cover";
+      const spineX = isFront ? 200 : 0;
+      const lineX = isFront ? 200 : 10;
+      const barX = isFront ? 0 : 10;
+      const frameX = isFront ? 11 : 19;
+      const innerX = isFront ? 14.5 : 22.5;
+      const cX1 = isFront ? 22 : 30;
+      const cX2 = isFront ? 180 : 188;
+      return `
+        <section class="page cover-sheet blank-inside cover-theme-${themeId}" data-page="${pageKey}" data-label="${label}">
+          <svg class="cover-art-svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="${checkId}" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="var(--c-b1)" opacity="0.55" />
+                <rect width="5" height="10" fill="var(--c-b2)" opacity="0.35" />
+                <rect width="10" height="5" fill="var(--c-b3)" opacity="0.28" />
+              </pattern>
+            </defs>
+            <rect x="${spineX}" y="0" width="10" height="297" fill="url(#${checkId})" />
+            <line x1="${lineX}" y1="0" x2="${lineX}" y2="297" stroke="var(--c-bg)" stroke-width="0.9" opacity="0.65" />
+            <rect x="${barX}" y="0" width="200" height="5.5" fill="var(--c-b2)" opacity="0.88" />
+            <rect x="${barX}" y="5.5" width="200" height="2" fill="var(--c-b1)" />
+            <rect x="${barX}" y="291.5" width="200" height="5.5" fill="var(--c-b2)" opacity="0.88" />
+            <rect x="${barX}" y="289.5" width="200" height="2" fill="var(--c-b1)" />
+            <rect x="${frameX}" y="15" width="180" height="267" rx="4" fill="none" stroke="var(--c-bg)" stroke-width="0.9" opacity="0.82" />
+            <rect x="${innerX}" y="18.5" width="173" height="260" rx="2.5" fill="none" stroke="var(--c-b1)" stroke-width="0.45" opacity="0.9" />
+            ${[[cX1,26],[cX2,26],[cX1,271],[cX2,271]].map(([x,y]) => `
+              <g transform="translate(${x},${y})" fill="var(--c-b3)">
+                <circle r="2.2" /><circle cy="-4.2" r="1.1" fill="var(--c-b1)" /><circle cx="4.2" r="1.1" fill="var(--c-b1)" />
+                <circle cy="4.2" r="1.1" fill="var(--c-b1)" /><circle cx="-4.2" r="1.1" fill="var(--c-b1)" />
+              </g>
+            `).join("")}
+          </svg>
+        </section>
+      `;
+    }
+
+    function renderBackCoverPage(themeId) {
+      const dots = (COVER_DOTS[themeId] || COVER_DOTS.terracotta)
+        .map(c => `<span style="background:${c};"></span>`).join("");
+      return `
+        <section class="page cover-sheet back-cover cover-theme-${themeId}" data-page="bc" data-label="Back Cover">
+          <svg class="cover-art-svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="bcTile" width="30" height="30" patternUnits="userSpaceOnUse">
+                <rect width="30" height="30" fill="var(--c-bg)" />
+                <polygon points="15,2 28,15 15,28 2,15" fill="var(--c-deep)" opacity="0.45" />
+                <circle cx="15" cy="15" r="4.5" fill="var(--c-b1)" opacity="0.30" />
+              </pattern>
+              <pattern id="bcCheck" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="var(--c-b1)" />
+                <rect width="6" height="12" fill="var(--c-b2)" opacity="0.55" />
+                <rect width="12" height="6" fill="var(--c-b3)" opacity="0.45" />
+                <line x1="0" y1="3" x2="12" y2="3" stroke="var(--c-cream)" stroke-width="0.6" opacity="0.65" />
+                <line x1="3" y1="0" x2="3" y2="12" stroke="var(--c-cream)" stroke-width="0.6" opacity="0.65" />
+              </pattern>
+            </defs>
+            <rect width="210" height="297" fill="url(#bcTile)" />
+            <rect x="0" y="0" width="196" height="12" fill="var(--c-b2)" />
+            <rect x="0" y="12" width="196" height="4" fill="var(--c-b1)" />
+            <rect x="0" y="16" width="196" height="2.2" fill="var(--c-cream)" opacity="0.88" />
+            <rect x="0" y="285" width="196" height="12" fill="var(--c-b2)" />
+            <rect x="0" y="281" width="196" height="4" fill="var(--c-b1)" />
+            <rect x="0" y="278.8" width="196" height="2.2" fill="var(--c-cream)" opacity="0.88" />
+            <rect x="196" y="0" width="14" height="297" fill="url(#bcCheck)" />
+            <rect x="194" y="0" width="2" height="297" fill="var(--c-cream)" opacity="0.92" />
+            <g transform="translate(28,42)">
+              <circle r="21" fill="var(--c-b4)" opacity="0.92" />
+              <circle r="16" fill="var(--c-b1)" />
+              <g fill="var(--c-cream)"><ellipse rx="3.8" ry="10" cy="-8.5" /><ellipse rx="3.8" ry="10" cy="8.5" /><ellipse rx="10" ry="3.8" cx="-8.5" /><ellipse rx="10" ry="3.8" cx="8.5" /></g>
+              <circle r="5.5" fill="var(--c-b3)" />
+            </g>
+            <g transform="translate(166,248)">
+              <circle r="21" fill="var(--c-b2)" opacity="0.95" />
+              <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="var(--c-b1)" />
+              <circle r="6" fill="var(--c-cream)" />
+            </g>
+          </svg>
+          <div class="cover-content">
+            <div class="cover-ribbon">✦ 2027 ✦</div>
+            <div class="cover-medallion">
+              <svg class="cover-crest" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M 38 92 A 52 52 0 0 1 142 92" fill="none" stroke="var(--c-bg)" stroke-width="10" stroke-linecap="round" opacity="0.88" />
+                <path d="M 52 92 A 38 38 0 0 1 128 92" fill="none" stroke="var(--c-b1)" stroke-width="10" stroke-linecap="round" />
+                <path d="M 66 92 A 24 24 0 0 1 114 92" fill="none" stroke="var(--c-b2)" stroke-width="9" stroke-linecap="round" />
+                <path d="M 80 92 A 10 10 0 0 1 100 92" fill="none" stroke="var(--c-b3)" stroke-width="8" stroke-linecap="round" />
+                <g transform="translate(90,26) scale(0.75)">
+                  <circle cx="0" cy="-14" r="8" fill="#fff" stroke="var(--c-bg)" stroke-width="1.6" />
+                  <circle cx="13" cy="-4" r="8" fill="#fff" stroke="var(--c-bg)" stroke-width="1.6" />
+                  <circle cx="8" cy="11" r="8" fill="#fff" stroke="var(--c-bg)" stroke-width="1.6" />
+                  <circle cx="-8" cy="11" r="8" fill="#fff" stroke="var(--c-bg)" stroke-width="1.6" />
+                  <circle cx="-13" cy="-4" r="8" fill="#fff" stroke="var(--c-bg)" stroke-width="1.6" />
+                  <circle cx="0" cy="0" r="6.5" fill="var(--c-b1)" />
+                </g>
+              </svg>
+              <p class="cover-quote">Little steps,<br />every single day.</p>
+              <p class="cover-script">here’s to a bright, creative 2027 ✦</p>
+              <div class="cover-dots">${dots}</div>
+            </div>
+            <div class="cover-bottom-stamp">Tracker Notebook &nbsp;&bull;&nbsp; 48 Pages &nbsp;&bull;&nbsp; 210 &times; 297 mm (A4)</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function applyCoverTheme(themeId) {
+      const classes = ["cover-theme-terracotta", "cover-theme-peacock", "cover-theme-busgreen", "cover-theme-rani"];
+      document.querySelectorAll(".page.cover-sheet").forEach((el) => {
+        el.classList.remove(...classes);
+        el.classList.add(`cover-theme-${themeId}`);
+      });
+      const dotsHtml = (COVER_DOTS[themeId] || COVER_DOTS.terracotta)
+        .map(c => `<span style="background:${c};"></span>`).join("");
+      document.querySelectorAll(".cover-dots").forEach(el => { el.innerHTML = dotsHtml; });
+    }
+
     /* ===== RENDER ALL PAGES ===== */
+    let currentPageIdx = 0;
+
     function renderNotebook() {
       const mode = document.getElementById("modeSelect").value;
       const weekStart = document.getElementById("weekStartSelect").value;
+      const coverTheme = document.getElementById("coverThemeSelect").value;
       const container = document.getElementById("pagesContainer");
       const badge = document.getElementById("pageCountBadge");
 
       const pages = [];
       let p = 1;
+
+      pages.push(renderFrontCoverPage(coverTheme));
+      pages.push(renderInsideCoverPage(coverTheme, true));
 
       pages.push(renderBelongsToAndIndex(p++, mode));
       pages.push(renderYearlyOverview(p++, weekStart));
@@ -2380,12 +3041,8 @@
           pages.push(renderMonthlyRight(p++, m));
         }
         const weeklyPalettes = [
-          MONTH_PALETTES[6], // Aqua Sherbet
-          MONTH_PALETTES[0], // Berry Pink
-          MONTH_PALETTES[2], // Matcha Mint
-          MONTH_PALETTES[3], // Soft Lilac
-          MONTH_PALETTES[1], // Tangerine Peach
-          MONTH_PALETTES[9]  // Periwinkle
+          MONTH_PALETTES[6], MONTH_PALETTES[0], MONTH_PALETTES[2],
+          MONTH_PALETTES[3], MONTH_PALETTES[1], MONTH_PALETTES[9]
         ];
         weeklyPalettes.forEach(wp => {
           pages.push(renderWeeklyPlanner(p++, weekStart, wp));
@@ -2405,20 +3062,59 @@
         pages.push(renderBlankGridPage(p++, "Notes & Sketches", MONTH_PALETTES[2]));
       }
 
+      pages.push(renderInsideCoverPage(coverTheme, false));
+      pages.push(renderBackCoverPage(coverTheme));
+
       container.innerHTML = pages.join("");
-      badge.textContent = `${pages.length} Pages • A4 (${Math.ceil(pages.length / 2)} double-sided sheets)`;
+      badge.textContent = `${pages.length} Pages • A4 (${Math.ceil(pages.length / 2)} sheets)`;
       enhanceDigitalPages();
+      setupBookNavigation();
     }
 
-    /* ===== DIGITAL INTERACTIVE ENGINE (localStorage persistence + drawing) ===== */
-    const STORAGE_KEY = "tracker2027_digital_v1";
-    let store = loadStore();
+    /* ===== DIGITAL INTERACTIVE ENGINE + MULTI-USER AUTH ===== */
+    const USERS_KEY = "tracker2027_users_v1";
+    const SESSION_KEY = "tracker2027_session_v1";
+    const USER_DATA_PREFIX = "tracker2027_u_";
+    let authState = { loggedInId: null, viewingId: null };
+    let store = {};
     let saveTimer = null;
     let drawTool = "pen";
 
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function getUsers() {
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch (e) {}
+      if (!Array.isArray(users) || !users.some(u => u.id === "admin")) {
+        users = [{ id: "admin", name: "Admin", pass: simpleHash("admin2027"), role: "admin" }, ...(Array.isArray(users) ? users : [])];
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+      return users;
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function activeStorageKey() {
+      return USER_DATA_PREFIX + (authState.viewingId || "admin");
+    }
+
     function loadStore() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+        // Migrate legacy v1 data into admin if present
+        const legacy = localStorage.getItem("tracker2027_digital_v1");
+        if (legacy && !localStorage.getItem(USER_DATA_PREFIX + "admin")) {
+          localStorage.setItem(USER_DATA_PREFIX + "admin", legacy);
+        }
+        return JSON.parse(localStorage.getItem(activeStorageKey()) || "{}") || {};
       } catch (e) {
         return {};
       }
@@ -2431,7 +3127,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          localStorage.setItem(activeStorageKey(), JSON.stringify(store));
           el.textContent = msg;
         } catch (err) {
           el.textContent = "⚠ Storage full";
@@ -2554,6 +3250,11 @@
       document.querySelectorAll(".page").forEach((page) => {
         const pnum = page.dataset.page;
         const prefix = `${mode}_p${pnum}_`;
+
+        // 0. Cover Owner & Vol fields
+        page.querySelectorAll("[data-cover-field]").forEach((el) => {
+          setEditable(el, `cover_${el.dataset.coverField}`);
+        });
 
         // 1. Personal info field lines (Page 1)
         page.querySelectorAll(".field-line").forEach((el, i) => {
@@ -2780,7 +3481,7 @@
       reader.onload = () => {
         try {
           store = JSON.parse(reader.result) || {};
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          localStorage.setItem(activeStorageKey(), JSON.stringify(store));
           renderNotebook();
           markSaved("✓ Restored");
         } catch (err) {
@@ -2791,14 +3492,21 @@
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("Clear ALL saved text, checkmarks, habits, graphs, and drawings from this browser?")) return;
+      if (!confirm("Clear ALL saved text, checkmarks, habits, graphs, and drawings for the active user?")) return;
       store = {};
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(activeStorageKey());
       renderNotebook();
       markSaved("✓ Cleared");
     });
 
-    document.getElementById("modeSelect").addEventListener("change", renderNotebook);
+    document.getElementById("coverThemeSelect").addEventListener("change", (e) => {
+      const val = e.target.value;
+      store._coverTheme = val;
+      applyCoverTheme(val);
+      markSaved();
+    });
+
+    document.getElementById("modeSelect").addEventListener("change", () => { currentPageIdx = 0; renderNotebook(); });
     document.getElementById("weekStartSelect").addEventListener("change", renderNotebook);
     document.getElementById("colorThemeSelect").addEventListener("change", (e) => {
       document.body.classList.toggle("theme-mono", e.target.value === "mono");
@@ -2807,7 +3515,226 @@
       document.body.classList.toggle("grid-medium", e.target.value === "medium");
     });
 
-    renderNotebook();
+    /* ===== REALISTIC 3D PAGE-TURN NAVIGATION ===== */
+    function setupBookNavigation() {
+      const container = document.getElementById("pagesContainer");
+      const allPages = Array.from(container.querySelectorAll(".page"));
+      const jumpSelect = document.getElementById("pageJumpSelect");
+      const prevBtn = document.getElementById("prevPageBtn");
+      const nextBtn = document.getElementById("nextPageBtn");
+      const viewMode = document.getElementById("viewModeSelect").value;
+
+      const isBook = viewMode === "book";
+      container.classList.toggle("book-view", isBook);
+      document.body.classList.toggle("is-book-view", isBook);
+
+      if (currentPageIdx >= allPages.length) currentPageIdx = allPages.length - 1;
+      if (currentPageIdx < 0) currentPageIdx = 0;
+
+      jumpSelect.innerHTML = allPages.map((pg, idx) => {
+        const lbl = pg.dataset.label || pg.querySelector(".page-meta")?.textContent || `Page ${pg.dataset.page}`;
+        const prefix = pg.classList.contains("cover-sheet") ? "" : `p.${pg.dataset.page} — `;
+        return `<option value="${idx}">${idx + 1}/${allPages.length}: ${prefix}${lbl}</option>`;
+      }).join("");
+      jumpSelect.value = String(currentPageIdx);
+
+      allPages.forEach((pg, idx) => {
+        pg.classList.toggle("is-active", idx === currentPageIdx);
+        pg.classList.remove("turn-next-in", "turn-prev-in");
+      });
+
+      prevBtn.disabled = currentPageIdx <= 0;
+      nextBtn.disabled = currentPageIdx >= allPages.length - 1;
+    }
+
+    function turnToPage(nextIdx) {
+      const container = document.getElementById("pagesContainer");
+      const allPages = Array.from(container.querySelectorAll(".page"));
+      if (nextIdx < 0 || nextIdx >= allPages.length || nextIdx === currentPageIdx) return;
+
+      const dirClass = nextIdx > currentPageIdx ? "turn-next-in" : "turn-prev-in";
+      allPages[currentPageIdx].classList.remove("is-active", "turn-next-in", "turn-prev-in");
+      currentPageIdx = nextIdx;
+      const target = allPages[currentPageIdx];
+      target.classList.add("is-active", dirClass);
+
+      document.getElementById("pageJumpSelect").value = String(currentPageIdx);
+      document.getElementById("prevPageBtn").disabled = currentPageIdx <= 0;
+      document.getElementById("nextPageBtn").disabled = currentPageIdx >= allPages.length - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("prevPageBtn").addEventListener("click", () => turnToPage(currentPageIdx - 1));
+    document.getElementById("nextPageBtn").addEventListener("click", () => turnToPage(currentPageIdx + 1));
+    document.getElementById("pageJumpSelect").addEventListener("change", (e) => turnToPage(Number(e.target.value)));
+    document.getElementById("viewModeSelect").addEventListener("change", setupBookNavigation);
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("viewModeSelect").value !== "book") return;
+      if (document.activeElement && (document.activeElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName))) return;
+      if (e.key === "ArrowRight") turnToPage(currentPageIdx + 1);
+      if (e.key === "ArrowLeft") turnToPage(currentPageIdx - 1);
+    });
+
+    /* ===== AUTH & ADMIN WORKSPACE ===== */
+    let authMode = "login";
+    const authOverlay = document.getElementById("authOverlay");
+    const authForm = document.getElementById("authForm");
+    const authError = document.getElementById("authError");
+
+    document.getElementById("tabLogin").addEventListener("click", () => {
+      authMode = "login";
+      document.getElementById("tabLogin").classList.add("active");
+      document.getElementById("tabRegister").classList.remove("active");
+      document.getElementById("nameFieldWrap").style.display = "none";
+      document.getElementById("authSubmitBtn").textContent = "Sign In";
+      authError.textContent = "";
+    });
+    document.getElementById("tabRegister").addEventListener("click", () => {
+      authMode = "register";
+      document.getElementById("tabRegister").classList.add("active");
+      document.getElementById("tabLogin").classList.remove("active");
+      document.getElementById("nameFieldWrap").style.display = "flex";
+      document.getElementById("authSubmitBtn").textContent = "Create Account & Open Notebook";
+      authError.textContent = "";
+    });
+
+    function enterSession(userId) {
+      const users = getUsers();
+      const me = users.find(u => u.id === userId);
+      if (!me) {
+        authOverlay.classList.remove("hidden");
+        return;
+      }
+      authState.loggedInId = me.id;
+      if (!authState.viewingId || !users.some(u => u.id === authState.viewingId)) {
+        authState.viewingId = me.id;
+      }
+      localStorage.setItem(SESSION_KEY, me.id);
+      authOverlay.classList.add("hidden");
+
+      const isAdmin = me.role === "admin";
+      document.getElementById("userBadge").textContent = isAdmin ? `👑 ${me.name}` : `👤 ${me.name}`;
+      const switcher = document.getElementById("adminUserSwitch");
+      const manageBtn = document.getElementById("manageUsersBtn");
+      switcher.style.display = isAdmin ? "inline-block" : "none";
+      manageBtn.style.display = isAdmin ? "inline-block" : "none";
+
+      if (isAdmin) {
+        switcher.innerHTML = users.map(u => `<option value="${u.id}">Viewing: ${u.name} (${u.id})</option>`).join("");
+        switcher.value = authState.viewingId;
+      }
+
+      store = loadStore();
+      if (store._coverTheme) {
+        document.getElementById("coverThemeSelect").value = store._coverTheme;
+      }
+      renderNotebook();
+    }
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("authLoginId").value.trim().toLowerCase();
+      const pass = document.getElementById("authPassword").value;
+      const users = getUsers();
+
+      if (authMode === "login") {
+        const found = users.find(u => u.id === id && u.pass === simpleHash(pass));
+        if (!found) {
+          authError.textContent = "Invalid Login ID or Password.";
+          return;
+        }
+        authState.viewingId = found.id;
+        enterSession(found.id);
+      } else {
+        const name = document.getElementById("authName").value.trim() || id;
+        if (!id || users.some(u => u.id === id)) {
+          authError.textContent = "That Login ID is already taken.";
+          return;
+        }
+        users.push({ id, name, pass: simpleHash(pass), role: "user" });
+        saveUsers(users);
+        authState.viewingId = id;
+        enterSession(id);
+      }
+      authForm.reset();
+      authError.textContent = "";
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      authState = { loggedInId: null, viewingId: null };
+      authOverlay.classList.remove("hidden");
+    });
+
+    document.getElementById("adminUserSwitch").addEventListener("change", (e) => {
+      authState.viewingId = e.target.value;
+      enterSession(authState.loggedInId);
+    });
+
+    function renderAdminUserList() {
+      const users = getUsers();
+      document.getElementById("adminUserList").innerHTML = users.map(u => `
+        <div class="user-row">
+          <div>
+            <strong>${u.name}</strong> <span style="opacity:0.65;">(${u.id})</span>
+            ${u.role === "admin" ? '<span style="background:#f8ebd0;color:#8f2a22;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;margin-left:4px;">ADMIN</span>' : ""}
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" onclick="openUserNotebook('${u.id}')">Open Notebook</button>
+            ${u.id !== "admin" ? `<button type="button" class="danger" onclick="deleteUserAccount('${u.id}')">Delete</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openUserNotebook = (uid) => {
+      authState.viewingId = uid;
+      document.getElementById("adminModal").classList.remove("open");
+      enterSession(authState.loggedInId);
+    };
+
+    window.deleteUserAccount = (uid) => {
+      if (!confirm(`Delete user "${uid}" and their saved notebook data?`)) return;
+      const users = getUsers().filter(u => u.id !== uid);
+      saveUsers(users);
+      localStorage.removeItem(USER_DATA_PREFIX + uid);
+      if (authState.viewingId === uid) authState.viewingId = authState.loggedInId;
+      renderAdminUserList();
+      enterSession(authState.loggedInId);
+    };
+
+    document.getElementById("manageUsersBtn").addEventListener("click", () => {
+      renderAdminUserList();
+      document.getElementById("adminModal").classList.add("open");
+    });
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
+    document.getElementById("adminCreateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newUName").value.trim();
+      const id = document.getElementById("newUId").value.trim().toLowerCase();
+      const pass = document.getElementById("newUPass").value;
+      const users = getUsers();
+      if (!id || users.some(u => u.id === id)) {
+        alert("Login ID already exists.");
+        return;
+      }
+      users.push({ id, name, pass: simpleHash(pass), role: "user" });
+      saveUsers(users);
+      e.target.reset();
+      renderAdminUserList();
+      enterSession(authState.loggedInId);
+    });
+
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession && getUsers().some(u => u.id === savedSession)) {
+      authState.viewingId = savedSession;
+      enterSession(savedSession);
+    } else {
+      renderNotebook();
+    }
   </script>
 </body>
 </html>
