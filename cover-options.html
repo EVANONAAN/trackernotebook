@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Tracker Notebook — 10 Cover Palette Options (Front &amp; Back)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Quicksand", "Segoe UI", sans-serif;
+      background: #f3efe8;
+      color: #2f211c;
+      padding: 28px 20px 60px;
+    }
+    .page-intro {
+      max-width: 1120px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+    .page-intro h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #2f211c;
+      margin-bottom: 6px;
+    }
+    .page-intro p {
+      font-size: 14px;
+      color: #665047;
+    }
+    .gallery {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(510px, 1fr));
+      gap: 24px;
+    }
+    .option-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(47, 33, 28, 0.08);
+      border: 1px solid rgba(47, 33, 28, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .option-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .option-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+    .option-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .option-desc {
+      font-size: 12.5px;
+      color: #665047;
+      margin-top: 3px;
+    }
+    .swatches {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cover-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cover-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c675d;
+    }
+    .mini-cover {
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .mini-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7%;
+      background-color: var(--check-b);
+      background-image:
+        linear-gradient(45deg, var(--check-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--check-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--check-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--check-a) 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+    .mini-cover.front .mini-spine { left: 0; border-right: 2.5px solid var(--a2); }
+    .mini-cover.back .mini-spine { right: 0; border-left: 2.5px solid var(--a2); }
+    .mini-wash {
+      position: absolute;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4));
+    }
+    .mini-cover.front .mini-wash { left: 7%; right: 0; }
+    .mini-cover.back .mini-wash { left: 0; right: 7%; }
+    .mini-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px 14px;
+    }
+    .mini-cover.front .mini-inner { padding-left: 22px; }
+    .mini-cover.back .mini-inner { padding-right: 22px; align-items: center; text-align: center; }
+    .mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mini-pill {
+      background: var(--a1);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7px;
+    }
+    .mini-hero { margin-top: 26px; }
+    .mini-kicker {
+      font-family: "Caveat", cursive;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--a2);
+    }
+    .mini-year {
+      font-family: "Fraunces", serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.92;
+      color: var(--ink);
+    }
+    .mini-title {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.06;
+      color: var(--a1);
+      margin-top: 4px;
+    }
+    .mini-rule {
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+      margin: 7px 0;
+    }
+    .mini-sub {
+      font-size: 7px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .mini-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 9px;
+    }
+    .mini-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .mini-owner {
+      border: 1px solid var(--a1);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 28px;
+    }
+    .mini-crest {
+      width: 54px;
+      height: 44px;
+      margin-bottom: 6px;
+    }
+    .mini-quote {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .mini-script {
+      font-family: "Caveat", cursive;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--a1);
+      margin: 4px 0 8px;
+    }
+    .mini-back-foot {
+      width: 100%;
+      border-top: 1px solid var(--a1);
+      padding-top: 5px;
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .mini-art {
+      position: absolute;
+      top: 16px;
+      right: 10px;
+      width: 58px;
+      height: 62px;
+      pointer-events: none;
+    }
+    .hex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      font-family: monospace;
+      color: #5c4940;
+    }
+    .hex-chip {
+      background: #f5f1ea;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    @media (max-width: 580px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-intro">
+    <h1>10 Thaal Madras–Inspired Cover Options</h1>
+    <p>Front &amp; back A4 spiral-bound previews. Pick your favourite number (01–10) and I’ll apply it directly to your printable cover &amp; back cover files.</p>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <script>
+    const OPTIONS = [
+      {
+        num: "01", name: "Athangudi Terracotta",
+        desc: "Classic heritage tile red, mustard turmeric, leaf green & warm ivory paper.",
+        bg: "#fbf3e4", ink: "#2f211c", muted: "#665047",
+        a1: "#b84a39", a2: "#c98a1c", a3: "#2f6b4f", a4: "#1f5f6b",
+        checkA: "rgba(184,74,57,0.72)", checkB: "#f9e8c6"
+      },
+      {
+        num: "02", name: "Lotus Pond & Rani Pink",
+        desc: "Playful girly Tamil festive pink with marigold, temple teal & blush cream.",
+        bg: "#fff3f5", ink: "#3a1e2b", muted: "#7c5365",
+        a1: "#c43f6e", a2: "#e09a2b", a3: "#267a7e", a4: "#8c4f7a",
+        checkA: "rgba(196,63,110,0.48)", checkB: "#fde6ee"
+      },
+      {
+        num: "03", name: "Filter Coffee & Parchment",
+        desc: "Cozy Madras morning—espresso brown, chicory cream, brass gold & sage.",
+        bg: "#f5ece0", ink: "#2c1d14", muted: "#6a5244",
+        a1: "#6f442c", a2: "#c4943a", a3: "#4c7259", a4: "#a85f42",
+        checkA: "rgba(111,68,44,0.52)", checkB: "#efe0ca"
+      },
+      {
+        num: "04", name: "Madras Bus Green & Brass",
+        desc: "Iconic nostalgic green city bus paired with warm marigold yellow & brick red.",
+        bg: "#f2f6ee", ink: "#1c2e24", muted: "#4d6658",
+        a1: "#256649", a2: "#d49b24", a3: "#b84a39", a4: "#386fa4",
+        checkA: "rgba(37,102,73,0.52)", checkB: "#e1edda"
+      },
+      {
+        num: "05", name: "Peacock Teal & Kumkum",
+        desc: "Rich Chettinad peacock teal balanced with kumkum vermilion & sandalwood.",
+        bg: "#eef6f6", ink: "#173035", muted: "#4b696f",
+        a1: "#196470", a2: "#c7483c", a3: "#d4a23b", a4: "#6f4772",
+        checkA: "rgba(25,100,112,0.48)", checkB: "#d7ecee"
+      },
+      {
+        num: "06", name: "Marina Sunset Peach",
+        desc: "Golden evening sky at Marina Beach—apricot coral, berry dusk & sea indigo.",
+        bg: "#fff4eb", ink: "#33222e", muted: "#755a69",
+        a1: "#d86b4a", a2: "#b8446c", a3: "#35588a", a4: "#e0a538",
+        checkA: "rgba(216,107,74,0.48)", checkB: "#fde3d2"
+      },
+      {
+        num: "07", name: "Malli (Jasmine) & Indigo",
+        desc: "Crisp white jasmine petals on deep Madurai indigo with soft turmeric & leaf.",
+        bg: "#f3f5fa", ink: "#1f2940", muted: "#56637f",
+        a1: "#2c467a", a2: "#d6a42b", a3: "#3d7a5b", a4: "#b84d6f",
+        checkA: "rgba(44,70,122,0.48)", checkB: "#e1e7f5"
+      },
+      {
+        num: "08", name: "Jamakalam Jewel Weave",
+        desc: "Vibrant Bhavani rug stripes—magenta plum, turmeric, peacock blue & saffron.",
+        bg: "#fcf4ec", ink: "#2d1f2e", muted: "#6c536e",
+        a1: "#8f3463", a2: "#d87d2c", a3: "#1f7580", a4: "#c99b1e",
+        checkA: "rgba(143,52,99,0.52)", checkB: "#f6dfea"
+      },
+      {
+        num: "09", name: "Turmeric & Banana Leaf",
+        desc: "Festive pongal warmth—haldi yellow, fresh leaf green, terracotta & coconut cream.",
+        bg: "#fcf8e8", ink: "#2c2b1a", muted: "#686647",
+        a1: "#b88212", a2: "#3b7544", a3: "#c0523d", a4: "#2c6b78",
+        checkA: "rgba(184,130,18,0.45)", checkB: "#f7ecc5"
+      },
+      {
+        num: "10", name: "Classic Kolam Monochrome",
+        desc: "Traditional rice-flour white kolam over warm chalk-grey & charcoal ink.",
+        bg: "#f8f6f2", ink: "#211e1d", muted: "#635c58",
+        a1: "#2e2927", a2: "#8c7a6b", a3: "#59524c", a4: "#b5a698",
+        checkA: "rgba(46,41,39,0.34)", checkB: "#ece7e0"
+      }
+    ];
+
+    document.getElementById("gallery").innerHTML = OPTIONS.map(o => {
+      const vars = `--bg:${o.bg};--ink:${o.ink};--muted:${o.muted};--a1:${o.a1};--a2:${o.a2};--a3:${o.a3};--a4:${o.a4};--check-a:${o.checkA};--check-b:${o.checkB};`;
+      const dots = [o.a1, o.a2, o.a3, o.a4, o.ink].map(c => `<span style="background:${c};"></span>`).join("");
+      return `
+        <article class="option-card">
+          <div class="option-head">
+            <div>
+              <span class="option-num" style="background:${o.a1};">Option ${o.num}</span>
+              <h2 style="color:${o.ink};">${o.name}</h2>
+              <p class="option-desc">${o.desc}</p>
+            </div>
+            <div class="swatches">
+              <span class="swatch" style="background:${o.bg};" title="Paper ${o.bg}"></span>
+              <span class="swatch" style="background:${o.a1};" title="Primary ${o.a1}"></span>
+              <span class="swatch" style="background:${o.a2};" title="Secondary ${o.a2}"></span>
+              <span class="swatch" style="background:${o.a3};" title="Accent ${o.a3}"></span>
+            </div>
+          </div>
+
+          <div class="pair">
+            <div class="cover-wrap">
+              <div class="mini-cover front" style="${vars}">
+                <div class="mini-spine"></div>
+                <div class="mini-wash"></div>
+                <svg class="mini-art" viewBox="0 0 120 120" aria-hidden="true">
+                  <path d="M 38 78 A 34 34 0 0 1 106 78" fill="none" stroke="${o.a1}" stroke-width="8" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 48 78 A 24 24 0 0 1 96 78" fill="none" stroke="${o.a2}" stroke-width="8" stroke-linecap="round" opacity="0.32"/>
+                  <path d="M 58 78 A 14 14 0 0 1 86 78" fill="none" stroke="${o.a3}" stroke-width="7" stroke-linecap="round" opacity="0.32"/>
+                  <g transform="translate(82,26) scale(0.5)">
+                    <circle cx="0" cy="-14" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                    <circle cx="13" cy="-4" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                    <circle cx="8" cy="11" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                    <circle cx="-8" cy="11" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                    <circle cx="-13" cy="-4" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                    <circle cx="0" cy="0" r="6" fill="${o.a2}"/>
+                  </g>
+                </svg>
+                <div class="mini-inner">
+                  <div class="mini-top"><span>✦ 2027</span><span class="mini-pill">A4</span></div>
+                  <div class="mini-hero">
+                    <div class="mini-kicker">goals &amp; dreams</div>
+                    <div class="mini-year">2027</div>
+                    <div class="mini-title">Tracker<br/>Notebook</div>
+                    <div class="mini-rule"></div>
+                    <div class="mini-sub">Goals ✦ Habits ✦ Notes</div>
+                    <div class="mini-dots">${dots}</div>
+                  </div>
+                  <div class="mini-owner"><span>Belongs To</span><span>Vol.</span></div>
+                </div>
+              </div>
+              <span class="cover-label">Front Cover</span>
+            </div>
+
+            <div class="cover-wrap">
+              <div class="mini-cover back" style="${vars}">
+                <div class="mini-spine"></div>
+                <div class="mini-wash"></div>
+                <div class="mini-inner">
+                  <div class="mini-top" style="width:100%;"><span>✦ 2027 ✦</span></div>
+                  <div>
+                    <svg class="mini-crest" viewBox="0 0 140 100" aria-hidden="true">
+                      <path d="M 28 76 A 42 42 0 0 1 112 76" fill="none" stroke="${o.a1}" stroke-width="8" stroke-linecap="round" opacity="0.32"/>
+                      <path d="M 40 76 A 30 30 0 0 1 100 76" fill="none" stroke="${o.a2}" stroke-width="8" stroke-linecap="round" opacity="0.35"/>
+                      <path d="M 52 76 A 18 18 0 0 1 88 76" fill="none" stroke="${o.a3}" stroke-width="7" stroke-linecap="round" opacity="0.34"/>
+                      <g transform="translate(70,22) scale(0.55)">
+                        <circle cx="0" cy="-14" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                        <circle cx="13" cy="-4" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                        <circle cx="8" cy="11" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                        <circle cx="-8" cy="11" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                        <circle cx="-13" cy="-4" r="8" fill="#fff" stroke="${o.a1}" stroke-width="1.5"/>
+                        <circle cx="0" cy="0" r="6.5" fill="${o.a2}"/>
+                      </g>
+                    </svg>
+                    <div class="mini-quote">Little steps,<br/>every single day.</div>
+                    <div class="mini-script">a bright 2027 ✦</div>
+                    <div class="mini-dots" style="justify-content:center;">${dots}</div>
+                  </div>
+                  <div class="mini-back-foot"><span>Tracker Notebook</span><span>47 Pages</span></div>
+                </div>
+              </div>
+              <span class="cover-label">Back Cover</span>
+            </div>
+          </div>
+
+          <div class="hex-row">
+            <span class="hex-chip">Paper ${o.bg}</span>
+            <span class="hex-chip">${o.a1}</span>
+            <span class="hex-chip">${o.a2}</span>
+            <span class="hex-chip">${o.a3}</span>
+            <span class="hex-chip">${o.a4}</span>
+          </div>
+        </article>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>
