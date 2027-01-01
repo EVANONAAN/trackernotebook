@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 A4 Square Grid Tracker Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --grid-color: #e6dfd2;
+      --ink-dark: #2f211c;
+      --ink-mid: #634d44;
+      --ink-light: #90786c;
+      --line-main: #4a352c;
+      --line-soft: #b89f8f;
+      --line-faint: #e4d8c9;
+      --fill-subtle: #fcf6ec;
+      /* Default per-page accent theme: Warm Madras Heritage (overridden per page/month) */
+      --accent: #b84a39;
+      --accent-soft: #f7dfd9;
+      --accent-tint: #fcf3f0;
+      --accent-border: #dfa093;
+      --accent-2: #c98a1c;
+      --accent-3: #2f6b4f;
+      --accent-4: #1f5f6b;
+      --font-display: "Fraunces", "Georgia", serif;
+      --font-script: "Caveat", "Brush Script MT", cursive;
+      --font-sans: "Quicksand", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --cell: 5mm;
+    }
+
+    body.grid-medium {
+      --grid-color: #bcc5d1;
+    }
+
+    body.theme-mono {
+      --grid-color: #d9d9d9;
+      --ink-dark: #1f1f1f;
+      --ink-mid: #555555;
+      --ink-light: #888888;
+      --line-main: #333333;
+      --line-soft: #999999;
+      --line-faint: #c4c4c4;
+      --fill-subtle: #f5f5f5;
+      --accent: #333333 !important;
+      --accent-soft: #ededed !important;
+      --accent-tint: #f7f7f7 !important;
+      --accent-border: #999999 !important;
+      --accent-2: #555555 !important;
+      --accent-3: #666666 !important;
+      --accent-4: #777777 !important;
+    }
+
+    /* Full black-and-white override for General Notes pages */
+    .page.page-bw {
+      background: #ffffff;
+      --grid-color: #d9d9d9;
+      --accent: #222222;
+      --accent-soft: #f0f0f0;
+      --accent-tint: #fafafa;
+      --accent-border: #bdbdbd;
+    }
+
+    .page.page-bw::after {
+      display: none;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background: #e9ecef;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* ===== ON-SCREEN PRINT TOOLBAR ===== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 20px;
+      background: #1a1a1a;
+      color: #f5f5f5;
+      font-size: 13px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .toolbar-title {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: #1a1a1a;
+      background: #e5e5e5;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar select,
+    .toolbar button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #2b2b2b;
+      color: #f5f5f5;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover,
+    .toolbar select:hover {
+      background: #3a3a3a;
+    }
+
+    .toolbar button.primary {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .toolbar button.primary:hover {
+      background: #e8e8e8;
+    }
+
+    .toolbar-hint {
+      font-size: 11px;
+      color: #b5b5b5;
+      width: 100%;
+    }
+
+    /* ===== A4 PAGE SHELL ===== */
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 12px 48px;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #fffaf1;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Mirror binding margins (consumes wasted outer space opposite spiral holes):
+       Content width = 210 - 15 (spiral gutter) - 5 (outer) = 190mm (38 × 5mm squares)
+       Content height = 297 - 8 (top) - 9 (bottom) = 280mm (56 × 5mm squares) */
+    .page.odd {
+      padding: 8mm 5mm 9mm 15mm;
+    }
+
+    .page.even {
+      padding: 8mm 15mm 9mm 5mm;
+    }
+
+    /* Exact 5mm × 5mm square grid inside expanded content box */
+    .grid-canvas {
+      width: 190mm;
+      height: 280mm;
+      position: relative;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 0.2mm, transparent 0.2mm),
+        linear-gradient(to bottom, var(--grid-color) 0.2mm, transparent 0.2mm);
+      background-size: 5mm 5mm;
+      background-position: 0 0;
+      border: 0.25mm solid var(--grid-color);
+      display: flex;
+      flex-direction: column;
+      padding: 3.5mm;
+      gap: 3mm;
+    }
+
+    /* Subtle spiral-punch safe cue on binding gutter (screen only) */
+    @media screen {
+      .page.odd::before,
+      .page.even::before {
+        content: "";
+        position: absolute;
+        top: 12mm;
+        bottom: 12mm;
+        width: 4mm;
+        background-image: radial-gradient(circle, rgba(110, 89, 122, 0.25) 1.3mm, transparent 1.5mm);
+        background-size: 4mm 10mm;
+        background-repeat: repeat-y;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .page.odd::before { left: 5mm; }
+      .page.even::before { right: 5mm; }
+    }
+
+    /* Vibrant heritage top weave band matching the full-page covers */
+    .page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.4mm;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 62%, #e69d1e 62%, #e69d1e 82%, #1f6b53 82%, #1f6b53 100%);
+      pointer-events: none;
+    }
+
+    /* Page number in bottom outer corner */
+    .page-number {
+      position: absolute;
+      bottom: 2.5mm;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 0.2mm solid var(--accent-border);
+      padding: 0.4mm 2.2mm;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page.odd .page-number { right: 5mm; }
+    .page.even .page-number { left: 5mm; }
+
+    /* Running subtle footer label in opposite inner margin */
+    .page-meta {
+      position: absolute;
+      bottom: 3mm;
+      font-size: 7pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      opacity: 0.78;
+    }
+
+    .page.odd .page-meta { left: 15mm; }
+    .page.even .page-meta { right: 15mm; }
+
+    /* ===== TYPOGRAPHY & SHARED COMPONENTS ===== */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 0.5mm solid var(--accent);
+      padding-bottom: 2mm;
+      gap: 4mm;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--accent);
+    }
+
+    .page-subtitle {
+      font-size: 8.2pt;
+      color: var(--ink-mid);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-top: 1mm;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: flex-end;
+      gap: 3mm;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 0.25mm solid var(--accent-border);
+      padding: 0.8mm 2.5mm;
+      border-radius: 1.5mm;
+    }
+
+    .box {
+      border: 0.3mm solid var(--accent-border);
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      border-radius: 1mm;
+      flex-shrink: 0;
+    }
+
+    .box-open {
+      border: 0.3mm solid var(--accent-border);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1mm;
+    }
+
+    .box-title {
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 1.5mm 2.8mm;
+      border-bottom: 0.25mm solid var(--accent-border);
+      background: var(--accent-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-title-plain {
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 1.4mm 2.5mm;
+      border-bottom: 0.25mm solid var(--accent-border);
+      background: var(--accent-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-line {
+      border-bottom: 0.25mm solid var(--line-soft);
+      min-height: 6.5mm;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 1mm 0.8mm;
+      font-size: 8pt;
+      color: var(--ink-mid);
+      gap: 2mm;
+    }
+
+    .field-label {
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    .chk {
+      display: inline-block;
+      width: 3.2mm;
+      height: 3.2mm;
+      border: 0.28mm solid var(--line-main);
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .chk-round {
+      border-radius: 50%;
+    }
+
+    /* ===== PAGE 1: BELONGS TO / INDEX ===== */
+    .belongs-hero {
+      text-align: center;
+      padding: 5.5mm 6mm 4.5mm;
+      border: 0.4mm solid var(--accent-border);
+      border-radius: 3mm;
+      background: linear-gradient(135deg, #fbf0e1 0%, #f8e5de 36%, #e7f1ea 70%, #e4edf2 100%);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .belongs-kicker {
+      font-family: var(--font-script);
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #b84a39;
+      margin-bottom: 1mm;
+      line-height: 1.1;
+    }
+
+    .belongs-year {
+      font-family: var(--font-display);
+      font-size: 36pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #2f211c;
+    }
+
+    .belongs-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13.5pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-top: 1.5mm;
+      color: #b84a39;
+    }
+
+    .belongs-sub {
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: #665047;
+      margin-top: 1.5mm;
+    }
+
+    .belongs-dots {
+      display: flex;
+      justify-content: center;
+      gap: 2.2mm;
+      margin-top: 2.8mm;
+    }
+
+    .belongs-dots span {
+      width: 2.6mm;
+      height: 2.6mm;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      padding: 2.5mm 4.5mm;
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2pt;
+    }
+
+    .index-table th {
+      font-size: 6.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-align: left;
+      padding: 1.2mm 2.5mm;
+      border-bottom: 0.3mm solid var(--accent-border);
+      background: var(--accent-tint);
+    }
+
+    .index-table td {
+      height: 6.7mm;
+      border-bottom: 0.2mm solid var(--line-faint);
+      padding: 0 2.5mm;
+      font-size: 8pt;
+      color: var(--ink-dark);
+    }
+
+    .index-table tbody tr:nth-child(even) td {
+      background: rgba(246, 248, 252, 0.55);
+    }
+
+    .index-table .col-pg {
+      width: 18mm;
+      text-align: center;
+      border-right: 0.2mm solid var(--line-faint);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .index-table .col-sec {
+      width: 26mm;
+      border-left: 0.2mm solid var(--line-faint);
+      color: var(--ink-mid);
+      font-size: 6pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sec-pill {
+      display: inline-block;
+      padding: 0.4mm 1.8mm;
+      border-radius: 999px;
+      font-size: 5.6pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .key-legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2mm 4mm;
+      padding: 3mm 4mm;
+      font-size: 7pt;
+      color: var(--ink-mid);
+    }
+
+    .key-item {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .key-symbol {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 9pt;
+      width: 5.2mm;
+      height: 5.2mm;
+      line-height: 5.2mm;
+      border-radius: 1mm;
+      text-align: center;
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    /* ===== PAGE 2: 2027 YEARLY OVERVIEW ===== */
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm;
+      flex-shrink: 0;
+    }
+
+    .mini-month {
+      border: 0.28mm solid var(--m-border, var(--line-soft));
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1mm;
+      overflow: hidden;
+    }
+
+    .mini-month-name {
+      font-size: 7.6pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      background: var(--m-soft, var(--accent-soft));
+      color: var(--m-accent, var(--accent));
+      border-bottom: 0.22mm solid var(--m-border, var(--line-faint));
+      padding: 1mm 0;
+      margin-bottom: 0.6mm;
+    }
+
+    .mini-cal {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.8pt;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 1mm;
+    }
+
+    .mini-cal th {
+      font-weight: 700;
+      color: var(--m-accent, var(--ink-light));
+      font-size: 6pt;
+      padding: 0.4mm 0;
+      opacity: 0.82;
+    }
+
+    .mini-cal td {
+      height: 3.9mm;
+      color: var(--ink-dark);
+    }
+
+    .mini-cal td.wknd {
+      color: var(--m-accent, var(--ink-light));
+      opacity: 0.65;
+    }
+
+    .key-dates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm;
+      flex: 1;
+    }
+
+    .key-date-box {
+      border: 0.26mm solid var(--m-border, var(--line-soft));
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      border-radius: 1mm;
+      overflow: hidden;
+    }
+
+    .key-date-box .box-title {
+      padding: 0.9mm 2mm;
+      font-size: 6.2pt;
+      background: var(--m-soft, var(--accent-soft));
+      color: var(--m-accent, var(--accent));
+      border-bottom-color: var(--m-border, var(--line-faint));
+    }
+
+    .key-date-lines {
+      flex: 1;
+      padding: 1mm 2mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .key-date-lines span {
+      display: block;
+      border-bottom: 0.18mm solid var(--line-faint);
+      height: 4.5mm;
+    }
+
+    /* ===== PAGE 3: BIG GOALS & ACTION PLAN ===== */
+    .goals-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+      flex: 1;
+    }
+
+    .goal-card {
+      border: 0.32mm solid var(--g-border, var(--line-main));
+      border-left: 1.4mm solid var(--g-accent, var(--accent));
+      border-radius: 1mm;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      flex: 1;
+    }
+
+    .goal-card-head {
+      display: grid;
+      grid-template-columns: 12mm 1fr 28mm 24mm;
+      gap: 3mm;
+      align-items: center;
+      border-bottom: 0.25mm solid var(--g-soft, var(--line-faint));
+      padding-bottom: 1.8mm;
+    }
+
+    .goal-num {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--g-soft, var(--fill-subtle));
+      border: 0.25mm solid var(--g-border, var(--line-main));
+      color: var(--g-accent, var(--accent));
+      border-radius: 1mm;
+      text-align: center;
+      padding: 1mm 0;
+    }
+
+    .goal-input-line {
+      border-bottom: 0.22mm solid var(--g-border, var(--line-soft));
+      height: 5.5mm;
+      display: flex;
+      align-items: flex-end;
+      font-size: 6pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--g-accent, var(--ink-light));
+      opacity: 0.85;
+      padding-bottom: 0.5mm;
+    }
+
+    .goal-card-body {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4mm;
+      flex: 1;
+    }
+
+    .goal-sublabel {
+      font-size: 6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--g-accent, var(--ink-mid));
+      margin-bottom: 1mm;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      border-bottom: 0.18mm solid var(--line-faint);
+      height: 5.2mm;
+    }
+
+    .check-row .chk {
+      border-color: var(--g-accent, var(--line-main));
+    }
+
+    .check-row .q-tag {
+      font-size: 6pt;
+      font-weight: 700;
+      color: var(--g-accent, var(--ink-light));
+      width: 6mm;
+    }
+
+    .progress-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+      margin-top: 1mm;
+      font-size: 5.8pt;
+      font-weight: 600;
+      color: var(--g-accent, var(--ink-light));
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .progress-cells {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      flex: 1;
+      border: 0.22mm solid var(--g-border, var(--line-soft));
+      border-radius: 0.6mm;
+      height: 3.4mm;
+      overflow: hidden;
+      background: var(--g-tint, #fff);
+    }
+
+    .progress-cells span {
+      border-right: 0.18mm solid var(--g-border, var(--line-faint));
+    }
+
+    .progress-cells span:last-child {
+      border-right: none;
+    }
+
+    /* ===== MONTHLY SPREAD - LEFT PAGE ===== */
+    .month-banner {
+      display: grid;
+      grid-template-columns: 1fr 56mm;
+      gap: 4mm;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .month-title-box {
+      border-bottom: 0.55mm solid var(--accent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1.5mm 3mm 1.8mm;
+      background: linear-gradient(90deg, var(--accent-soft), rgba(255, 255, 255, 0.4));
+      border-radius: 1.2mm 1.2mm 0 0;
+    }
+
+    .month-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .month-title.blank-month {
+      color: var(--accent);
+      border-bottom: 0.3mm dashed var(--accent-border);
+      min-width: 62mm;
+      font-size: 13pt;
+      padding-bottom: 1mm;
+    }
+
+    .month-year-tag {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0.72;
+      letter-spacing: 0.12em;
+    }
+
+    .focus-box {
+      border: 0.28mm solid var(--accent-border);
+      border-radius: 1mm;
+      background: var(--accent-tint);
+      padding: 1.2mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .focus-label {
+      font-size: 5.8pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .focus-line {
+      border-bottom: 0.18mm solid var(--accent-border);
+      height: 4.5mm;
+      opacity: 0.7;
+    }
+
+    /* Monthly Calendar Table */
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .cal-table th {
+      font-size: 7.2pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      padding: 1.5mm 0;
+      border: 0.25mm solid var(--accent);
+      background: var(--accent);
+    }
+
+    .cal-table td {
+      height: 22.5mm;
+      border: 0.22mm solid var(--accent-border);
+      vertical-align: top;
+      padding: 1.2mm 1.6mm;
+      position: relative;
+    }
+
+    .cal-table.compact td {
+      height: 19.2mm;
+    }
+
+    .cal-day-num {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      min-width: 5.2mm;
+      text-align: center;
+      padding: 0.25mm 1mm;
+      border-radius: 0.8mm;
+      background: var(--accent-tint);
+    }
+
+    .cal-table td.empty-day {
+      background: rgba(242, 244, 248, 0.55);
+    }
+
+    .cal-table td.wknd-cell {
+      background: var(--accent-tint);
+    }
+
+    .monthly-lower-left {
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      gap: 3.5mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .priority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      padding: 2mm 2.5mm;
+      border-bottom: 0.2mm solid var(--line-faint);
+    }
+
+    .priority-item:last-child {
+      border-bottom: none;
+    }
+
+    .priority-num {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 1mm;
+      width: 5.5mm;
+      height: 5.5mm;
+      line-height: 5.5mm;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .priority-lines {
+      flex: 1;
+    }
+
+    .priority-lines span {
+      display: block;
+      height: 4.8mm;
+      border-bottom: 0.18mm solid var(--line-faint);
+    }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.2pt;
+    }
+
+    .budget-table th {
+      font-size: 6.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      padding: 1.3mm 1.8mm;
+      border-bottom: 0.25mm solid var(--accent-border);
+      border-right: 0.2mm solid var(--line-faint);
+      background: var(--accent-tint);
+      text-align: left;
+    }
+
+    .budget-table th:last-child {
+      border-right: none;
+      text-align: right;
+    }
+
+    .budget-table td {
+      height: 5.8mm;
+      border-bottom: 0.18mm solid var(--line-faint);
+      border-right: 0.2mm solid var(--line-faint);
+      padding: 0 1.8mm;
+      font-size: 7pt;
+    }
+
+    .budget-table td:last-child {
+      border-right: none;
+    }
+
+    .budget-table tbody tr:nth-child(even) td {
+      background: rgba(248, 250, 253, 0.65);
+    }
+
+    .budget-total-row td {
+      border-top: 0.3mm solid var(--accent);
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-soft) !important;
+      color: var(--accent);
+      height: 6.5mm;
+    }
+
+    /* ===== MONTHLY SPREAD - RIGHT PAGE ===== */
+    .habit-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .habit-table th {
+      font-size: 5.7pt;
+      font-weight: 700;
+      color: var(--accent);
+      border: 0.2mm solid var(--accent-border);
+      padding: 1mm 0;
+      text-align: center;
+      background: var(--accent-tint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .habit-table th.col-habit {
+      width: 44mm;
+      text-align: left;
+      padding-left: 2mm;
+      font-size: 6.6pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .habit-table th.col-goal {
+      width: 8.5mm;
+      font-size: 6pt;
+    }
+
+    .habit-table td {
+      height: 6.1mm;
+      border: 0.18mm solid var(--line-faint);
+      text-align: center;
+    }
+
+    .habit-table tbody tr:nth-child(even) td {
+      background: var(--accent-tint);
+    }
+
+    .habit-table td.col-habit {
+      border-right: 0.25mm solid var(--accent-border);
+      text-align: left;
+      padding-left: 1.5mm;
+      font-size: 5.8pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .habit-table td.col-goal {
+      border-left: 0.25mm solid var(--accent-border);
+    }
+
+    /* Mood / Energy / Sleep Graph */
+    .graph-wrap {
+      padding: 2mm 2.5mm;
+    }
+
+    .graph-legend {
+      display: flex;
+      gap: 5mm;
+      font-size: 6pt;
+      font-weight: 600;
+      color: var(--ink-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5mm;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .legend-line {
+      width: 6.5mm;
+      height: 0;
+      display: inline-block;
+    }
+
+    .legend-solid { border-top: 0.7mm solid #3b6ea5; }
+    .legend-dash { border-top: 0.7mm dashed #d96b6b; }
+    .legend-dot { border-top: 0.8mm dotted #4f9a7d; }
+
+    .graph-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .graph-table td {
+      height: 4.7mm;
+      border: 0.18mm solid var(--line-faint);
+      text-align: center;
+      font-size: 5.5pt;
+      color: var(--ink-light);
+    }
+
+    .graph-table td.y-axis {
+      width: 7.5mm;
+      border: none;
+      border-right: 0.3mm solid var(--accent);
+      text-align: right;
+      padding-right: 1.4mm;
+      font-weight: 700;
+      font-size: 6pt;
+      color: var(--accent);
+    }
+
+    .graph-table tr.x-axis td {
+      border: none;
+      border-top: 0.3mm solid var(--accent);
+      height: 4.4mm;
+      font-size: 5.4pt;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    /* Brain dump open grid area */
+    .brain-dump {
+      flex: 1;
+      border: 0.28mm solid var(--accent-border);
+      border-radius: 1mm;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      min-height: 40mm;
+    }
+
+    /* Monthly Review Grid */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2.8mm;
+      height: 52mm;
+      flex-shrink: 0;
+    }
+
+    .review-box {
+      border: 0.28mm solid var(--r-border, var(--accent-border));
+      border-radius: 1mm;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-box .box-title {
+      background: var(--r-soft, var(--accent-soft));
+      color: var(--r-accent, var(--accent));
+      border-bottom-color: var(--r-border, var(--accent-border));
+    }
+
+    .review-lines {
+      flex: 1;
+      padding: 1mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .review-lines span {
+      display: block;
+      border-bottom: 0.18mm solid var(--line-faint);
+      height: 4.2mm;
+    }
+
+    /* ===== BONUS: WEEKLY PLANNER ===== */
+    .weekly-top {
+      display: grid;
+      grid-template-columns: 1fr 62mm;
+      gap: 3mm;
+      height: 46mm;
+      flex-shrink: 0;
+    }
+
+    .weekly-top .priority-item {
+      padding: 1.4mm 2.5mm;
+    }
+
+    .weekly-top .priority-lines span {
+      height: 4.2mm;
+    }
+
+    .weekly-days {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      flex: 1;
+    }
+
+    .day-card {
+      border: 0.28mm solid var(--accent-border);
+      border-radius: 1mm;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-card.weekend-card {
+      border-color: #d6a4b4;
+    }
+
+    .day-card.weekend-card .day-card-head {
+      background: #faebf0;
+      color: #a64d6d;
+      border-bottom-color: #e4bcc9;
+    }
+
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2mm 2.5mm;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-bottom: 0.22mm solid var(--accent-border);
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .day-card-head .date-slot {
+      font-weight: 600;
+      opacity: 0.7;
+      font-size: 6pt;
+    }
+
+    .day-card-body {
+      flex: 1;
+    }
+
+    .weekend-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .weekend-stack .day-card {
+      flex: 1;
+    }
+
+    .weekly-reflect {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+      height: 36mm;
+      flex-shrink: 0;
+    }
+
+    /* ===== BONUS: PROJECT / READING / LEARNING TRACKER ===== */
+    .tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.5pt;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .tracker-table th {
+      font-size: 6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--t-accent, var(--accent));
+      padding: 1.5mm 2mm;
+      border: 0.22mm solid var(--t-border, var(--accent-border));
+      background: var(--t-tint, var(--accent-tint));
+      text-align: left;
+    }
+
+    .tracker-table td {
+      height: 6.9mm;
+      border: 0.2mm solid var(--line-faint);
+      padding: 0 2.2mm;
+      vertical-align: middle;
+      font-size: 7.2pt;
+    }
+
+    .tracker-table tbody tr:nth-child(even) td {
+      background: rgba(248, 250, 253, 0.65);
+    }
+
+    .stars {
+      font-size: 7.5pt;
+      letter-spacing: 0.6mm;
+      color: #d89b3c;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .learning-log-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      flex: 1;
+      min-height: 34mm;
+    }
+
+    /* ===== BONUS: BLANK 5mm GRID PAGE ===== */
+    .blank-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 0.35mm solid var(--accent-border);
+      padding-bottom: 1.5mm;
+      flex-shrink: 0;
+    }
+
+    .blank-grid-header span {
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .blank-grid-title-line {
+      min-width: 75mm;
+      border-bottom: 0.2mm solid var(--line-faint);
+      height: 4mm;
+    }
+
+    /* ===== DIGITAL INTERACTIVE MODE STYLES ===== */
+    .digi-edit {
+      outline: none;
+      cursor: text;
+      min-height: 1em;
+      transition: background 0.12s ease;
+    }
+
+    @media screen {
+      .digi-edit:hover {
+        background: rgba(230, 157, 30, 0.08);
+      }
+      .digi-edit:focus {
+        background: rgba(230, 157, 30, 0.14);
+        box-shadow: inset 0 0 0 0.25mm var(--accent);
+      }
+      .chk,
+      .habit-day-cell,
+      .graph-dot-cell,
+      .progress-cells span,
+      .proj-prog-cell,
+      .stars {
+        cursor: pointer;
+      }
+      .habit-day-cell:hover,
+      .graph-dot-cell:hover,
+      .progress-cells span:hover {
+        background: rgba(230, 157, 30, 0.16) !important;
+      }
+    }
+
+    /* Typed text containers inside cards/days/blank grid pages */
+    .digi-block {
+      flex: 1;
+      width: 100%;
+      padding: 1.5mm 2.2mm;
+      font-size: 7.6pt;
+      line-height: 1.38;
+      color: var(--ink-dark);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .digi-cal-note {
+      margin-top: 0.8mm;
+      font-size: 6.4pt;
+      line-height: 1.2;
+      color: var(--ink-dark);
+      min-height: 11mm;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .digi-inline {
+      flex: 1;
+      min-width: 12mm;
+      font-size: 7.4pt;
+      color: var(--ink-dark);
+      padding: 0 1mm;
+      line-height: 1.2;
+    }
+
+    .digi-line-input {
+      width: 100%;
+      height: 100%;
+      min-height: 3.6mm;
+      font-size: 7pt;
+      color: var(--ink-dark);
+      padding: 0 0.8mm;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .digi-full-notes {
+      flex: 1;
+      width: 100%;
+      font-size: 9.5pt;
+      line-height: 5mm;
+      color: var(--ink-dark);
+      padding: 0.2mm 0.5mm;
+      white-space: pre-wrap;
+      word-break: break-word;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Checked states */
+    .chk.is-checked {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6mm;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .chk.is-checked::after {
+      content: "✓";
+    }
+
+    .habit-day-cell.is-done {
+      background: var(--accent) !important;
+      color: #ffffff;
+      font-size: 5.5pt;
+      font-weight: 700;
+    }
+
+    .habit-day-cell.is-done::after {
+      content: "●";
+    }
+
+    .habit-total-cell {
+      font-size: 6pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .graph-dot-cell.dot-mood::after,
+    .graph-dot-cell.dot-energy::after,
+    .graph-dot-cell.dot-sleep::after {
+      content: "●";
+      font-size: 7pt;
+      line-height: 1;
+      display: block;
+    }
+
+    .graph-dot-cell.dot-mood::after { color: #3b6ea5; }
+    .graph-dot-cell.dot-energy::after { color: #d96b6b; }
+    .graph-dot-cell.dot-sleep::after { color: #2f8a6e; }
+
+    .progress-cells span.is-filled {
+      background: var(--g-accent, var(--accent)) !important;
+    }
+
+    /* Freehand draw overlay */
+    .draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+      touch-action: none;
+    }
+
+    body.draw-mode .draw-canvas {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: #444;
+      margin: 0 2px;
+    }
+
+    .save-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ed1b5;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(92, 161, 123, 0.16);
+      white-space: nowrap;
+    }
+
+    .draw-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid #333;
+      font-size: 11px;
+      color: #d9d9d9;
+    }
+
+    body.draw-mode .draw-bar {
+      display: flex;
+    }
+
+    .draw-bar input[type="color"] {
+      width: 26px;
+      height: 24px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .toolbar button.active-mode {
+      background: #e69d1e;
+      color: #1c1308;
+      border-color: #e69d1e;
+      font-weight: 700;
+    }
+
+    /* ===== PRINT RULES ===== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pages-container {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .page {
+        box-shadow: none;
+        margin: 0;
+        border: none;
+      }
+      .digi-edit:focus {
+        box-shadow: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- No-print interactive toolbar -->
+  <header class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>2027 Tracker Notebook</span>
+      <span class="toolbar-badge" id="pageCountBadge">32 Pages • A4</span>
+    </div>
+    <div class="toolbar-controls">
+      <select id="modeSelect" aria-label="Notebook mode">
+        <option value="full" selected>Full 2027 Notebook (Jan–Dec + Bonus)</option>
+        <option value="reusable">Reusable Template Pack (Print ×12)</option>
+      </select>
+      <select id="weekStartSelect" aria-label="Week starts on">
+        <option value="mon" selected>Week Starts: Monday</option>
+        <option value="sun">Week Starts: Sunday</option>
+      </select>
+      <select id="colorThemeSelect" aria-label="Color theme">
+        <option value="color" selected>Palette: Madras Heritage Indie</option>
+        <option value="mono">Palette: Minimal B&amp;W</option>
+      </select>
+      <select id="gridToneSelect" aria-label="Grid tone">
+        <option value="light" selected>Grid: Light</option>
+        <option value="medium">Grid: Medium</option>
+      </select>
+      <span class="toolbar-divider"></span>
+      <button type="button" id="writeModeBtn" class="active-mode" title="Click to type & check boxes">Write</button>
+      <button type="button" id="drawModeBtn" title="Draw or sketch on any page">Draw</button>
+      <button type="button" id="exportBtn" title="Download backup JSON">Export</button>
+      <button type="button" id="importBtn" title="Restore backup JSON">Import</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+      <button type="button" id="resetBtn" title="Clear all saved entries">Reset</button>
+      <span class="save-pill" id="saveStatus">✓ Auto-saved</span>
+      <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="draw-bar" id="drawBar">
+      <span><strong>Drawing Tools:</strong></span>
+      <button type="button" id="toolPen" class="active-mode">Pen</button>
+      <button type="button" id="toolHighlight">Highlighter</button>
+      <button type="button" id="toolErase">Eraser</button>
+      <label style="display:inline-flex;align-items:center;gap:4px;">Color <input type="color" id="drawColor" value="#b84a39" /></label>
+      <label style="display:inline-flex;align-items:center;gap:4px;">Size <input type="range" id="drawSize" min="1" max="14" value="2" /></label>
+      <span style="opacity:0.75;">(Draw directly on any page — auto-saved to this browser.)</span>
+    </div>
+    <div class="toolbar-hint">
+      Click any box, calendar day, habit cell, mood dot, star, or blank grid page to use digitally — everything <strong>auto-saves in your browser</strong>. Print at <strong>A4 Portrait • 100% Scale • Margins: None • Background graphics ON</strong>.
+    </div>
+  </header>
+
+  <main class="pages-container" id="pagesContainer"></main>
+
+  <script>
+    const YEAR = 2027;
+    const MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const MONTHS_SHORT = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    /* 12 warm heritage Madras-inspired indie palettes (inspired by Athangudi tiles, turmeric, bus green, kumkum, indigo & lotus) */
+    const MONTH_PALETTES = [
+      { accent: "#b84a39", soft: "#f7dfd9", tint: "#fcf3f0", border: "#dfa093" }, // Jan: Terracotta / Kumkum
+      { accent: "#c98a1c", soft: "#f8ebd0", tint: "#fdf8ec", border: "#e3c27e" }, // Feb: Mustard / Turmeric
+      { accent: "#2f6b4f", soft: "#dbece3", tint: "#f0f7f3", border: "#95bfa8" }, // Mar: Madras Bus Green
+      { accent: "#1f5f6b", soft: "#d6eaee", tint: "#eef6f8", border: "#8bbbc4" }, // Apr: Peacock Teal
+      { accent: "#b83d6a", soft: "#f8dde7", tint: "#fdf2f6", border: "#de9eb6" }, // May: Lotus Pink
+      { accent: "#c4742d", soft: "#f7e5d4", tint: "#fdf5ed", border: "#e0b38a" }, // Jun: Saffron Ochre
+      { accent: "#344c7a", soft: "#dce3f0", tint: "#f1f4fa", border: "#9aaad0" }, // Jul: Vintage Indigo
+      { accent: "#6f3b5e", soft: "#eedde8", tint: "#f8f1f5", border: "#c59cb7" }, // Aug: Aubergine Plum
+      { accent: "#4f7a3e", soft: "#e2eedd", tint: "#f3f8f1", border: "#a5c497" }, // Sep: Banana Leaf
+      { accent: "#9e3e3e", soft: "#f4dddd", tint: "#faf1f1", border: "#d69e9e" }, // Oct: Athangudi Brick
+      { accent: "#a87924", soft: "#f6ebd4", tint: "#fbf6eb", border: "#d9bc80" }, // Nov: Sandalwood Gold
+      { accent: "#2e4f63", soft: "#dce6ed", tint: "#f1f5f8", border: "#9cb5c6" }  // Dec: Harbour Slate
+    ];
+
+    const GOAL_PALETTES = [
+      { accent: "#b84a39", soft: "#f7dfd9", tint: "#fcf3f0", border: "#dfa093" },
+      { accent: "#c98a1c", soft: "#f8ebd0", tint: "#fdf8ec", border: "#e3c27e" },
+      { accent: "#2f6b4f", soft: "#dbece3", tint: "#f0f7f3", border: "#95bfa8" },
+      { accent: "#1f5f6b", soft: "#d6eaee", tint: "#eef6f8", border: "#8bbbc4" }
+    ];
+
+    const REVIEW_PALETTES = [
+      { accent: "#2f6b4f", soft: "#dbece3", border: "#95bfa8" }, // Wins
+      { accent: "#b84a39", soft: "#f7dfd9", border: "#dfa093" }, // Challenges
+      { accent: "#c98a1c", soft: "#f8ebd0", border: "#e3c27e" }, // Lessons
+      { accent: "#344c7a", soft: "#dce3f0", border: "#9aaad0" }  // Next Month
+    ];
+
+    function paletteStyle(p) {
+      if (!p) return "";
+      return `--accent:${p.accent};--accent-soft:${p.soft};--accent-tint:${p.tint};--accent-border:${p.border};`;
+    }
+
+    function getDayLabels(weekStart) {
+      return weekStart === "mon"
+        ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    }
+
+    function getMiniDayLabels(weekStart) {
+      return weekStart === "mon"
+        ? ["M", "T", "W", "T", "F", "S", "S"]
+        : ["S", "M", "T", "W", "T", "F", "S"];
+    }
+
+    function firstDayOffset(year, monthIndex, weekStart) {
+      const jsDay = new Date(year, monthIndex, 1).getDay(); // 0=Sun..6=Sat
+      return weekStart === "mon" ? (jsDay + 6) % 7 : jsDay;
+    }
+
+    function daysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    function isWeekendCol(colIndex, weekStart) {
+      return weekStart === "mon" ? (colIndex === 5 || colIndex === 6) : (colIndex === 0 || colIndex === 6);
+    }
+
+    function parityClass(pageNum) {
+      return pageNum % 2 === 1 ? "odd" : "even";
+    }
+
+    function wrapPage(pageNum, metaText, innerHtml, palette = null, extraClass = "") {
+      const padNum = String(pageNum).padStart(2, "0");
+      const styleAttr = palette ? ` style="${paletteStyle(palette)}"` : "";
+      const cls = extraClass ? ` ${extraClass}` : "";
+      return `
+        <section class="page ${parityClass(pageNum)}${cls}" data-page="${pageNum}"${styleAttr}>
+          <div class="grid-canvas">
+            ${innerHtml}
+          </div>
+          <span class="page-meta">${metaText}</span>
+          <span class="page-number">${padNum}</span>
+        </section>
+      `;
+    }
+
+    /* ===== PAGE 1: BELONGS TO & INDEX ===== */
+    function renderBelongsToAndIndex(pageNum, mode) {
+      const prefilledRows = mode === "full"
+        ? [
+            ["02", "2027 Yearly Overview & Key Dates", "Overview"],
+            ["03", "Big Goals & Action Plan", "Goals"],
+            ["04–05", "January 2027 Monthly Spread", "Monthly"],
+            ["06–07", "February 2027 Monthly Spread", "Monthly"],
+            ["08–09", "March 2027 Monthly Spread", "Monthly"],
+            ["10–11", "April 2027 Monthly Spread", "Monthly"],
+            ["12–13", "May 2027 Monthly Spread", "Monthly"],
+            ["14–15", "June 2027 Monthly Spread", "Monthly"],
+            ["16–17", "July 2027 Monthly Spread", "Monthly"],
+            ["18–19", "August 2027 Monthly Spread", "Monthly"],
+            ["20–21", "September 2027 Monthly Spread", "Monthly"],
+            ["22–23", "October 2027 Monthly Spread", "Monthly"],
+            ["24–25", "November 2027 Monthly Spread", "Monthly"],
+            ["26–27", "December 2027 Monthly Spread", "Monthly"],
+            ["28–33", "Weekly Planner & Reflection (6 Pages)", "Template"],
+            ["34", "Project / Reading / Learning Tracker", "Template"],
+            ["35–48", "Notes & Sketches / General Notes (B&W)", "Grid"],
+          ]
+        : [
+            ["02", "2027 Yearly Overview & Key Dates", "Overview"],
+            ["03", "Big Goals & Action Plan", "Goals"],
+            ["04–05", "Monthly Spread (Print ×12)", "Template"],
+            ["06", "Weekly Planner & Reflection", "Template"],
+            ["07", "Project / Reading / Learning Tracker", "Template"],
+            ["08", "Notes & Sketches", "Grid"],
+            ["", "", ""], ["", "", ""], ["", "", ""], ["", "", ""],
+            ["", "", ""], ["", "", ""], ["", "", ""], ["", "", ""],
+            ["", "", ""], ["", "", ""], ["", "", ""],
+          ];
+
+      const secStyle = (sec, idx) => {
+        if (!sec) return "";
+        if (sec === "Overview") return `background:#dce3f0;color:#344c7a;`;
+        if (sec === "Goals") return `background:#f7dfd9;color:#b84a39;`;
+        if (sec === "Template") return `background:#dbece3;color:#2f6b4f;`;
+        if (sec === "Grid") return `background:#ece6dc;color:#4a352c;`;
+        const mp = MONTH_PALETTES[Math.max(0, idx - 2) % 12];
+        return `background:${mp.soft};color:${mp.accent};`;
+      };
+
+      const rowsHtml = prefilledRows.map(([pg, title, sec], idx) => `
+        <tr>
+          <td class="col-pg">${pg}</td>
+          <td>${title}</td>
+          <td class="col-sec">${sec ? `<span class="sec-pill" style="${secStyle(sec, idx)}">${sec}</span>` : ""}</td>
+        </tr>
+      `).join("");
+
+      const dotsHtml = MONTH_PALETTES.map(p => `<span style="background:${p.accent};opacity:0.78;"></span>`).join("");
+
+      const html = `
+        <div class="belongs-hero">
+          <div style="position:absolute;top:3.5mm;left:5.5mm;color:#c98a1c;font-size:12pt;opacity:0.85;">✦</div>
+          <div style="position:absolute;top:4mm;right:6mm;color:#2f6b4f;font-size:13pt;opacity:0.8;">✿</div>
+          <div style="position:absolute;bottom:3.5mm;right:7mm;color:#b84a39;font-size:10.5pt;opacity:0.78;">✦</div>
+          <div style="position:absolute;bottom:3.5mm;left:6.5mm;color:#1f5f6b;font-size:11.5pt;opacity:0.75;">✿</div>
+          <div class="belongs-kicker">my little world of goals &amp; dreams</div>
+          <div class="belongs-year">2027</div>
+          <div class="belongs-title">Tracker Notebook</div>
+          <div class="belongs-sub">Goals &nbsp;✦&nbsp; Habits &nbsp;✦&nbsp; Monthly Logs &nbsp;✦&nbsp; Notes</div>
+          <div class="belongs-dots">${dotsHtml}</div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>This Notebook Belongs To</span>
+            <span>Vol. _____</span>
+          </div>
+          <div class="info-grid">
+            <div class="field-line"><span class="field-label">Name</span></div>
+            <div class="field-line"><span class="field-label">Date Range</span><span style="margin-left:auto;color:#aaa;font-size:7pt;">Jan 2027 – Dec 2027</span></div>
+            <div class="field-line"><span class="field-label">Email / Phone</span></div>
+            <div class="field-line"><span class="field-label">Word of the Year</span></div>
+            <div class="field-line" style="grid-column: span 2;"><span class="field-label">If Found, Please Return To / Reward</span></div>
+          </div>
+        </div>
+
+        <div class="box" style="flex:1;">
+          <div class="box-title">
+            <span>Index / Table of Contents</span>
+            <span>Log custom pages below</span>
+          </div>
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th class="col-pg">Page</th>
+                <th>Section / Title</th>
+                <th class="col-sec">Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box">
+          <div class="box-title"><span>Bullet &amp; Status Key</span><span>Customize as needed</span></div>
+          <div class="key-legend">
+            <div class="key-item"><span class="key-symbol">&bull;</span> Task</div>
+            <div class="key-item"><span class="key-symbol">&times;</span> Completed</div>
+            <div class="key-item"><span class="key-symbol">&gt;</span> Migrated</div>
+            <div class="key-item"><span class="key-symbol">&lt;</span> Scheduled</div>
+            <div class="key-item"><span class="key-symbol">&cir;</span> Event</div>
+            <div class="key-item"><span class="key-symbol">&ndash;</span> Note</div>
+            <div class="key-item"><span class="key-symbol">!</span> Important</div>
+            <div class="key-item"><span class="key-symbol">&#9734;</span> Highlight</div>
+          </div>
+        </div>
+      `;
+
+      return wrapPage(pageNum, "2027 Tracker Notebook", html);
+    }
+
+    /* ===== PAGE 2: 2027 YEARLY OVERVIEW ===== */
+    function renderMiniCalendar(monthIndex, weekStart) {
+      const headers = getMiniDayLabels(weekStart)
+        .map(d => `<th>${d}</th>`).join("");
+      const offset = firstDayOffset(YEAR, monthIndex, weekStart);
+      const total = daysInMonth(YEAR, monthIndex);
+
+      let cells = [];
+      for (let i = 0; i < offset; i++) cells.push("");
+      for (let d = 1; d <= total; d++) cells.push(d);
+      while (cells.length % 7 !== 0) cells.push("");
+
+      let rows = "";
+      for (let r = 0; r < cells.length; r += 7) {
+        rows += "<tr>";
+        for (let c = 0; c < 7; c++) {
+          const val = cells[r + c];
+          const wk = isWeekendCol(c, weekStart) ? "wknd" : "";
+          rows += `<td class="${wk}">${val}</td>`;
+        }
+        rows += "</tr>";
+      }
+
+      const p = MONTH_PALETTES[monthIndex];
+      return `
+        <div class="mini-month" style="--m-accent:${p.accent};--m-soft:${p.soft};--m-border:${p.border};">
+          <div class="mini-month-name">${MONTHS[monthIndex]}</div>
+          <table class="mini-cal">
+            <thead><tr>${headers}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderYearlyOverview(pageNum, weekStart) {
+      const miniCals = MONTHS.map((_, i) => renderMiniCalendar(i, weekStart)).join("");
+      const keyBoxes = MONTHS_SHORT.map((m, i) => {
+        const p = MONTH_PALETTES[i];
+        return `
+          <div class="key-date-box" style="--m-accent:${p.accent};--m-soft:${p.soft};--m-border:${p.border};">
+            <div class="box-title"><span>${m}</span><span>2027</span></div>
+            <div class="key-date-lines">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">2027 Yearly Overview</div>
+            <div class="page-subtitle">At-a-glance calendar &amp; key dates log</div>
+          </div>
+          <div class="header-right">
+            <span>${weekStart === "mon" ? "MON–SUN" : "SUN–SAT"}</span>
+          </div>
+        </div>
+
+        <div class="year-grid">
+          ${miniCals}
+        </div>
+
+        <div class="page-header" style="margin-top:1mm;padding-bottom:1.2mm;border-bottom-width:0.3mm;">
+          <div class="page-title" style="font-size:10.5pt;">Key Dates, Milestones &amp; Deadlines</div>
+          <div class="header-right" style="font-size:7pt;">Birthdays &bull; Holidays &bull; Trips &bull; Launches</div>
+        </div>
+
+        <div class="key-dates-grid">
+          ${keyBoxes}
+        </div>
+      `;
+
+      return wrapPage(pageNum, "2027 Yearly Overview", html);
+    }
+
+    /* ===== PAGE 3: BIG GOALS & ACTION PLAN ===== */
+    function renderGoalsPage(pageNum) {
+      const goalCards = [1, 2, 3, 4].map((num, idx) => {
+        const gp = GOAL_PALETTES[idx];
+        return `
+        <div class="goal-card" style="--g-accent:${gp.accent};--g-soft:${gp.soft};--g-tint:${gp.tint};--g-border:${gp.border};">
+          <div class="goal-card-head">
+            <div class="goal-num">G${num}</div>
+            <div class="goal-input-line">Goal Title</div>
+            <div class="goal-input-line">Category</div>
+            <div class="goal-input-line">Target Date</div>
+          </div>
+          <div class="goal-card-body">
+            <div>
+              <div class="goal-sublabel">Quarterly / Monthly Milestones</div>
+              <div class="check-row"><span class="q-tag">Q1</span><span class="chk"></span></div>
+              <div class="check-row"><span class="q-tag">Q2</span><span class="chk"></span></div>
+              <div class="check-row"><span class="q-tag">Q3</span><span class="chk"></span></div>
+              <div class="check-row"><span class="q-tag">Q4</span><span class="chk"></span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;">
+              <div class="goal-sublabel">Key Action Steps</div>
+              <div class="check-row"><span class="chk chk-round"></span></div>
+              <div class="check-row"><span class="chk chk-round"></span></div>
+              <div class="check-row"><span class="chk chk-round"></span></div>
+              <div class="check-row"><span class="chk chk-round"></span></div>
+            </div>
+          </div>
+          <div class="progress-bar-row">
+            <span>Progress</span>
+            <div class="progress-cells">${"<span></span>".repeat(10)}</div>
+            <span>100%</span>
+          </div>
+        </div>
+      `;
+      }).join("");
+
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">Big Goals &amp; Action Plan</div>
+            <div class="page-subtitle">Break 2027 priorities into milestones &amp; concrete steps</div>
+          </div>
+          <div class="header-right">
+            <span>YEAR 2027</span>
+          </div>
+        </div>
+
+        <div class="goals-grid">
+          ${goalCards}
+        </div>
+      `;
+
+      return wrapPage(pageNum, "Goals & Action Plan", html, { accent: "#6d599e", soft: "#e8e1f6", tint: "#f5f2fc", border: "#b7a5d9" });
+    }
+
+    /* ===== MONTHLY SPREAD: LEFT PAGE (EVEN) ===== */
+    function renderMonthlyLeft(pageNum, monthIndex, weekStart) {
+      const isBlank = monthIndex === null;
+      const headers = getDayLabels(weekStart).map(d => `<th>${d}</th>`).join("");
+      let numWeeks = 5;
+      let rowsHtml = "";
+
+      if (isBlank) {
+        numWeeks = 5;
+        for (let w = 0; w < 5; w++) {
+          rowsHtml += "<tr>" + "<td></td>".repeat(7) + "</tr>";
+        }
+      } else {
+        const offset = firstDayOffset(YEAR, monthIndex, weekStart);
+        const total = daysInMonth(YEAR, monthIndex);
+        const cells = [];
+        for (let i = 0; i < offset; i++) cells.push(null);
+        for (let d = 1; d <= total; d++) cells.push(d);
+        while (cells.length % 7 !== 0) cells.push(null);
+        numWeeks = cells.length / 7;
+
+        for (let r = 0; r < cells.length; r += 7) {
+          rowsHtml += "<tr>";
+          for (let c = 0; c < 7; c++) {
+            const val = cells[r + c];
+            const wknd = isWeekendCol(c, weekStart);
+            if (val === null) {
+              rowsHtml += `<td class="empty-day"></td>`;
+            } else {
+              rowsHtml += `<td class="${wknd ? "wknd-cell" : ""}"><span class="cal-day-num">${val}</span></td>`;
+            }
+          }
+          rowsHtml += "</tr>";
+        }
+      }
+
+      const monthTitleHtml = isBlank
+        ? `<div class="month-title blank-month">Month:</div>`
+        : `<div class="month-title">${MONTHS[monthIndex]}</div>`;
+
+      const metaLabel = isBlank ? "Monthly Spread (Reusable)" : `${MONTHS[monthIndex]} 2027`;
+
+      const budgetRows = Array.from({ length: 9 }, () =>
+        `<tr><td style="width:14mm;"></td><td></td><td style="width:21mm;"></td><td style="width:19mm;"></td></tr>`
+      ).join("");
+
+      const html = `
+        <div class="month-banner">
+          <div class="month-title-box">
+            ${monthTitleHtml}
+            <div class="month-year-tag">2027</div>
+          </div>
+          <div class="focus-box">
+            <div class="focus-label">Monthly Focus / Theme</div>
+            <div class="focus-line"></div>
+            <div class="focus-line"></div>
+          </div>
+        </div>
+
+        <table class="cal-table ${numWeeks >= 6 ? "compact" : ""}">
+          <thead><tr>${headers}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <div class="monthly-lower-left">
+          <div class="box">
+            <div class="box-title"><span>Top 3 Goals &amp; Priorities</span></div>
+            <div class="priority-item">
+              <div class="priority-num">01</div>
+              <div class="priority-lines"><span></span><span></span><span></span></div>
+            </div>
+            <div class="priority-item">
+              <div class="priority-num">02</div>
+              <div class="priority-lines"><span></span><span></span><span></span></div>
+            </div>
+            <div class="priority-item">
+              <div class="priority-num">03</div>
+              <div class="priority-lines"><span></span><span></span><span></span></div>
+            </div>
+            <div class="box-title-plain" style="margin-top:auto;border-top:0.25mm solid var(--line-faint);">
+              <span>To-Do Next</span>
+            </div>
+            <div style="padding:1.5mm 2.5mm;display:flex;flex-direction:column;gap:1.6mm;">
+              <div style="display:flex;align-items:center;gap:2mm;"><span class="chk"></span><span style="flex:1;border-bottom:0.18mm solid var(--line-faint);height:3.6mm;"></span></div>
+              <div style="display:flex;align-items:center;gap:2mm;"><span class="chk"></span><span style="flex:1;border-bottom:0.18mm solid var(--line-faint);height:3.6mm;"></span></div>
+              <div style="display:flex;align-items:center;gap:2mm;"><span class="chk"></span><span style="flex:1;border-bottom:0.18mm solid var(--line-faint);height:3.6mm;"></span></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-title">
+              <span>Expense / Budget Quick Log</span>
+              <span>Budget: _________</span>
+            </div>
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th style="width:14mm;">Date</th>
+                  <th>Item</th>
+                  <th style="width:21mm;">Category</th>
+                  <th style="width:19mm;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${budgetRows}
+                <tr class="budget-total-row">
+                  <td colspan="3" style="text-align:right;padding-right:2.5mm;">Monthly Total</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      return wrapPage(pageNum, metaLabel, html, isBlank ? MONTH_PALETTES[6] : MONTH_PALETTES[monthIndex]);
+    }
+
+    /* ===== MONTHLY SPREAD: RIGHT PAGE (ODD) ===== */
+    function renderMonthlyRight(pageNum, monthIndex) {
+      const isBlank = monthIndex === null;
+      const numDays = isBlank ? 31 : daysInMonth(YEAR, monthIndex);
+      const dayHeaders = Array.from({ length: 31 }, (_, i) => {
+        const d = i + 1;
+        return `<th style="${d > numDays ? 'color:#ccc;' : ''}">${d}</th>`;
+      }).join("");
+
+      const habitRows = Array.from({ length: 12 }, (_, idx) => {
+        const cells = Array.from({ length: 31 }, (_, d) => {
+          const dim = d + 1 > numDays;
+          return `<td style="${dim ? 'background:rgba(240,240,240,0.6);' : ''}"></td>`;
+        }).join("");
+        return `
+          <tr>
+            <td class="col-habit">${String(idx + 1).padStart(2, "0")}.</td>
+            ${cells}
+            <td class="col-goal"></td>
+          </tr>
+        `;
+      }).join("");
+
+      const yLevels = ["5", "4", "3", "2", "1"];
+      const graphRows = yLevels.map(lvl => `
+        <tr>
+          <td class="y-axis">${lvl}</td>
+          ${"<td></td>".repeat(31)}
+        </tr>
+      `).join("") + `
+        <tr class="x-axis">
+          <td class="y-axis" style="border-right:none;border-top:none;"></td>
+          ${Array.from({ length: 31 }, (_, i) => `<td>${i + 1}</td>`).join("")}
+        </tr>
+      `;
+
+      const metaLabel = isBlank ? "Monthly Trackers (Reusable)" : `${MONTHS[monthIndex]} 2027 Trackers`;
+
+      const html = `
+        <div class="box">
+          <div class="box-title">
+            <span>Habit Tracker</span>
+            <span>${isBlank ? "Daily Check-In (1–31)" : MONTHS[monthIndex] + " 2027"}</span>
+          </div>
+          <table class="habit-table">
+            <thead>
+              <tr>
+                <th class="col-habit">Habit</th>
+                ${dayHeaders}
+                <th class="col-goal">✓</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${habitRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>Mood / Energy / Sleep Tracker</span>
+            <span>1 = Low &nbsp;&bull;&nbsp; 5 = High</span>
+          </div>
+          <div class="graph-wrap">
+            <div class="graph-legend">
+              <div class="legend-item"><span class="legend-line legend-solid"></span> Mood</div>
+              <div class="legend-item"><span class="legend-line legend-dash"></span> Energy</div>
+              <div class="legend-item"><span class="legend-line legend-dot"></span> Sleep</div>
+            </div>
+            <table class="graph-table">
+              <tbody>
+                ${graphRows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="brain-dump">
+          <div class="box-title-plain">
+            <span>Brain Dump / Notes / Doodle</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="review-box" style="--r-accent:${REVIEW_PALETTES[0].accent};--r-soft:${REVIEW_PALETTES[0].soft};--r-border:${REVIEW_PALETTES[0].border};">
+            <div class="box-title"><span>Wins &amp; Highlights</span></div>
+            <div class="review-lines"><span></span><span></span><span></span></div>
+          </div>
+          <div class="review-box" style="--r-accent:${REVIEW_PALETTES[1].accent};--r-soft:${REVIEW_PALETTES[1].soft};--r-border:${REVIEW_PALETTES[1].border};">
+            <div class="box-title"><span>Challenges</span></div>
+            <div class="review-lines"><span></span><span></span><span></span></div>
+          </div>
+          <div class="review-box" style="--r-accent:${REVIEW_PALETTES[2].accent};--r-soft:${REVIEW_PALETTES[2].soft};--r-border:${REVIEW_PALETTES[2].border};">
+            <div class="box-title"><span>Lessons Learned</span></div>
+            <div class="review-lines"><span></span><span></span><span></span></div>
+          </div>
+          <div class="review-box" style="--r-accent:${REVIEW_PALETTES[3].accent};--r-soft:${REVIEW_PALETTES[3].soft};--r-border:${REVIEW_PALETTES[3].border};">
+            <div class="box-title"><span>Next Month Focus</span></div>
+            <div class="review-lines"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `;
+
+      return wrapPage(pageNum, metaLabel, html, isBlank ? MONTH_PALETTES[6] : MONTH_PALETTES[monthIndex]);
+    }
+
+    /* ===== BONUS 1: WEEKLY PLANNER & REFLECTION ===== */
+    function renderWeeklyPlanner(pageNum, weekStart, palette = MONTH_PALETTES[6]) {
+      const days = weekStart === "mon"
+        ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+      const wknd = weekStart === "mon"
+        ? ["Saturday", "Sunday"]
+        : ["Friday", "Saturday"];
+
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">Weekly Planner</div>
+            <div class="page-subtitle">Week of: _______________ &nbsp;to&nbsp; _______________</div>
+          </div>
+          <div class="header-right">
+            <span>WK # _____</span>
+          </div>
+        </div>
+
+        <div class="weekly-top">
+          <div class="box">
+            <div class="box-title"><span>Top 3 Priorities This Week</span></div>
+            <div class="priority-item">
+              <div class="priority-num">01</div>
+              <div class="priority-lines"><span></span><span></span></div>
+            </div>
+            <div class="priority-item">
+              <div class="priority-num">02</div>
+              <div class="priority-lines"><span></span><span></span></div>
+            </div>
+            <div class="priority-item">
+              <div class="priority-num">03</div>
+              <div class="priority-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title"><span>Weekly Tasks</span></div>
+            <div style="padding:2mm 2.5mm;display:flex;flex-direction:column;justify-content:space-evenly;flex:1;">
+              ${Array.from({ length: 5 }, () => `
+                <div style="display:flex;align-items:center;gap:2mm;">
+                  <span class="chk"></span>
+                  <span style="flex:1;border-bottom:0.18mm solid var(--line-faint);height:3.6mm;"></span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="weekly-days">
+          ${days.map(day => `
+            <div class="day-card">
+              <div class="day-card-head">
+                <span>${day}</span>
+                <span class="date-slot">____ / ____</span>
+              </div>
+              <div class="day-card-body"></div>
+            </div>
+          `).join("")}
+          <div class="weekend-stack">
+            ${wknd.map(day => `
+              <div class="day-card weekend-card">
+                <div class="day-card-head">
+                  <span>${day}</span>
+                  <span class="date-slot">____ / ____</span>
+                </div>
+                <div class="day-card-body"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="weekly-reflect">
+          <div class="review-box" style="--r-accent:#3f8a6e;--r-soft:#d9efe6;--r-border:#8ec5af;">
+            <div class="box-title"><span>Weekly Wins</span></div>
+            <div class="review-lines"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="review-box" style="--r-accent:#cf6a52;--r-soft:#fae2dc;--r-border:#e3a799;">
+            <div class="box-title"><span>To Improve</span></div>
+            <div class="review-lines"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="review-box" style="--r-accent:#3b6ea5;--r-soft:#dde9f6;--r-border:#98badc;">
+            <div class="box-title"><span>Next Week Prep</span></div>
+            <div class="review-lines"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `;
+
+      return wrapPage(pageNum, "Weekly Planner Template", html, palette);
+    }
+
+    /* ===== BONUS 2: PROJECT / READING / LEARNING TRACKER ===== */
+    function renderProjectReadingTracker(pageNum) {
+      const projectRows = Array.from({ length: 10 }, (_, i) => `
+        <tr>
+          <td style="width:7mm;text-align:center;color:#999;">${String(i + 1).padStart(2, "0")}</td>
+          <td></td>
+          <td style="width:26mm;"></td>
+          <td style="width:20mm;"></td>
+          <td style="width:20mm;"></td>
+          <td style="width:22mm;text-align:center;color:#999;font-size:5.6pt;">○ ○ ○ ○ ○</td>
+        </tr>
+      `).join("");
+
+      const readingRows = Array.from({ length: 11 }, () => `
+        <tr>
+          <td></td>
+          <td style="width:34mm;"></td>
+          <td style="width:22mm;"></td>
+          <td style="width:20mm;"></td>
+          <td class="stars" style="width:22mm;">☆ ☆ ☆ ☆ ☆</td>
+        </tr>
+      `).join("");
+
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">Projects &amp; Reading Tracker</div>
+            <div class="page-subtitle">Track active projects, books, courses &amp; skills</div>
+          </div>
+          <div class="header-right"><span>2027</span></div>
+        </div>
+
+        <div class="box" style="--t-accent:#28848f;--t-tint:#eef9fa;--t-border:#86c4cc;border-color:#86c4cc;">
+          <div class="box-title" style="background:#d5eff2;color:#28848f;border-bottom-color:#86c4cc;">
+            <span>Active Projects / Learning Goals</span>
+            <span>Status: ○ Not Started → ● Done</span>
+          </div>
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th style="width:7mm;text-align:center;">#</th>
+                <th>Project / Course / Skill</th>
+                <th style="width:26mm;">Category</th>
+                <th style="width:20mm;">Start</th>
+                <th style="width:20mm;">Target</th>
+                <th style="width:22mm;text-align:center;">Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${projectRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box" style="--t-accent:#b85c7a;--t-tint:#fdf3f6;--t-border:#dba0b4;border-color:#dba0b4;">
+          <div class="box-title" style="background:#f7e0e8;color:#b85c7a;border-bottom-color:#dba0b4;">
+            <span>Reading List &amp; Book Log</span>
+            <span>Books &bull; Articles &bull; Papers</span>
+          </div>
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th style="width:34mm;">Author</th>
+                <th style="width:22mm;">Started</th>
+                <th style="width:20mm;">Finished</th>
+                <th style="width:22mm;text-align:center;">Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${readingRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="learning-log-grid">
+          <div class="box-open" style="border-color:#dfc17c;">
+            <div class="box-title-plain" style="background:#fef9eb;color:#b88725;border-bottom-color:#dfc17c;"><span>Key Takeaways &amp; Quotes</span></div>
+          </div>
+          <div class="box-open" style="border-color:#b7a5d9;">
+            <div class="box-title-plain" style="background:#f5f2fc;color:#7862a8;border-bottom-color:#b7a5d9;"><span>Ideas to Explore Next</span></div>
+          </div>
+        </div>
+      `;
+
+      return wrapPage(pageNum, "Projects & Reading Tracker", html, MONTH_PALETTES[9]);
+    }
+
+    /* ===== BONUS 3: BLANK 5mm SQUARE GRID PAGE ===== */
+    function renderBlankGridPage(pageNum, label = "Notes / Sketches / Custom Tracker", palette = null, minimal = false) {
+      const html = minimal
+        ? `
+        <div class="blank-grid-header" style="border-bottom-color:var(--accent-border);">
+          <span style="opacity:0.75;">${label}</span>
+        </div>
+      `
+        : `
+        <div class="blank-grid-header">
+          <span>${label}</span>
+          <div style="display:flex;align-items:flex-end;gap:3mm;">
+            <span>Date:</span>
+            <span style="display:inline-block;width:28mm;border-bottom:0.2mm solid var(--accent-border);"></span>
+          </div>
+        </div>
+      `;
+      return wrapPage(pageNum, minimal ? "General Notes" : "Notes & Sketches", html, palette, minimal ? "page-bw" : "");
+    }
+
+    /* ===== RENDER ALL PAGES ===== */
+    function renderNotebook() {
+      const mode = document.getElementById("modeSelect").value;
+      const weekStart = document.getElementById("weekStartSelect").value;
+      const container = document.getElementById("pagesContainer");
+      const badge = document.getElementById("pageCountBadge");
+
+      const pages = [];
+      let p = 1;
+
+      pages.push(renderBelongsToAndIndex(p++, mode));
+      pages.push(renderYearlyOverview(p++, weekStart));
+      pages.push(renderGoalsPage(p++));
+
+      if (mode === "full") {
+        for (let m = 0; m < 12; m++) {
+          pages.push(renderMonthlyLeft(p++, m, weekStart));
+          pages.push(renderMonthlyRight(p++, m));
+        }
+        const weeklyPalettes = [
+          MONTH_PALETTES[6], // Aqua Sherbet
+          MONTH_PALETTES[0], // Berry Pink
+          MONTH_PALETTES[2], // Matcha Mint
+          MONTH_PALETTES[3], // Soft Lilac
+          MONTH_PALETTES[1], // Tangerine Peach
+          MONTH_PALETTES[9]  // Periwinkle
+        ];
+        weeklyPalettes.forEach(wp => {
+          pages.push(renderWeeklyPlanner(p++, weekStart, wp));
+        });
+        pages.push(renderProjectReadingTracker(p++));
+        pages.push(renderBlankGridPage(p++, "Notes & Sketches", MONTH_PALETTES[2]));
+        pages.push(renderBlankGridPage(p++, "Mind Map & Ideas", MONTH_PALETTES[4]));
+        pages.push(renderBlankGridPage(p++, "Custom Tracker", MONTH_PALETTES[3]));
+        for (let g = 0; g < 11; g++) {
+          pages.push(renderBlankGridPage(p++, "General Notes", null, true));
+        }
+      } else {
+        pages.push(renderMonthlyLeft(p++, null, weekStart));
+        pages.push(renderMonthlyRight(p++, null));
+        pages.push(renderWeeklyPlanner(p++, weekStart, MONTH_PALETTES[6]));
+        pages.push(renderProjectReadingTracker(p++));
+        pages.push(renderBlankGridPage(p++, "Notes & Sketches", MONTH_PALETTES[2]));
+      }
+
+      container.innerHTML = pages.join("");
+      badge.textContent = `${pages.length} Pages • A4 (${Math.ceil(pages.length / 2)} double-sided sheets)`;
+      enhanceDigitalPages();
+    }
+
+    /* ===== DIGITAL INTERACTIVE ENGINE (localStorage persistence + drawing) ===== */
+    const STORAGE_KEY = "tracker2027_digital_v1";
+    let store = loadStore();
+    let saveTimer = null;
+    let drawTool = "pen";
+
+    function loadStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markSaved(msg = "✓ Saved") {
+      const el = document.getElementById("saveStatus");
+      if (!el) return;
+      el.textContent = "Saving…";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          el.textContent = msg;
+        } catch (err) {
+          el.textContent = "⚠ Storage full";
+        }
+      }, 150);
+    }
+
+    function setEditable(el, key, placeholder = "") {
+      if (!el) return;
+      el.classList.add("digi-edit");
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "false");
+      el.dataset.key = key;
+      if (placeholder) el.dataset.placeholder = placeholder;
+      if (store[key] !== undefined) el.innerText = store[key];
+      el.addEventListener("input", () => {
+        store[key] = el.innerText;
+        markSaved();
+      });
+    }
+
+    function makeEditableSpan(key, cls = "digi-inline") {
+      const sp = document.createElement("span");
+      sp.className = cls;
+      setEditable(sp, key);
+      return sp;
+    }
+
+    function makeEditableDiv(key, cls = "digi-block") {
+      const div = document.createElement("div");
+      div.className = cls;
+      setEditable(div, key);
+      return div;
+    }
+
+    function updateHabitRowTotal(row) {
+      const done = row.querySelectorAll(".habit-day-cell.is-done").length;
+      const tot = row.querySelector(".habit-total-cell");
+      if (tot) tot.textContent = done > 0 ? String(done) : "";
+    }
+
+    function initDrawCanvas(canvas, pageKey) {
+      const ctx = canvas.getContext("2d");
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width * 2));
+        const h = Math.max(1, Math.round(rect.height * 2));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          ctx.scale(2, 2);
+          if (store[pageKey]) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = store[pageKey];
+          }
+        }
+      };
+      requestAnimationFrame(resize);
+
+      let drawing = false;
+      let lastX = 0, lastY = 0;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return [e.clientX - rect.left, e.clientY - rect.top];
+      };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!document.body.classList.contains("draw-mode")) return;
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        [lastX, lastY] = getPos(e);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const [x, y] = getPos(e);
+        const color = document.getElementById("drawColor").value;
+        const size = Number(document.getElementById("drawSize").value) || 2;
+        ctx.save();
+        if (drawTool === "erase") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = size * 5;
+        } else if (drawTool === "highlight") {
+          ctx.globalCompositeOperation = "multiply";
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.28;
+          ctx.lineWidth = size * 4.5;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = size;
+        }
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.restore();
+        [lastX, lastY] = [x, y];
+      });
+
+      const endDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        try {
+          store[pageKey] = canvas.toDataURL("image/png");
+          markSaved("✓ Drawing saved");
+        } catch (err) {}
+      };
+      canvas.addEventListener("pointerup", endDraw);
+      canvas.addEventListener("pointercancel", endDraw);
+    }
+
+    function enhanceDigitalPages() {
+      const mode = document.getElementById("modeSelect").value;
+      document.querySelectorAll(".page").forEach((page) => {
+        const pnum = page.dataset.page;
+        const prefix = `${mode}_p${pnum}_`;
+
+        // 1. Personal info field lines (Page 1)
+        page.querySelectorAll(".field-line").forEach((el, i) => {
+          el.appendChild(makeEditableSpan(`${prefix}fld_${i}`));
+        });
+
+        // 2. Yearly Key Dates lines
+        page.querySelectorAll(".key-date-lines span").forEach((el, i) => {
+          setEditable(el, `${prefix}kd_${i}`);
+          el.classList.add("digi-line-input");
+        });
+
+        // 3. Goal cards (input lines, checkboxes, progress cells)
+        page.querySelectorAll(".goal-input-line").forEach((el, i) => {
+          el.appendChild(makeEditableSpan(`${prefix}gin_${i}`));
+        });
+        page.querySelectorAll(".check-row").forEach((row, i) => {
+          row.appendChild(makeEditableSpan(`${prefix}cr_${i}`));
+        });
+        page.querySelectorAll(".progress-cells").forEach((bar, bi) => {
+          const cells = Array.from(bar.querySelectorAll("span"));
+          const savedVal = store[`${prefix}prog_${bi}`] || 0;
+          cells.forEach((cell, ci) => {
+            if (ci < savedVal) cell.classList.add("is-filled");
+            cell.addEventListener("click", () => {
+              const cur = store[`${prefix}prog_${bi}`] || 0;
+              const next = (cur === ci + 1) ? 0 : ci + 1;
+              store[`${prefix}prog_${bi}`] = next;
+              cells.forEach((c, idx) => c.classList.toggle("is-filled", idx < next));
+              markSaved();
+            });
+          });
+        });
+
+        // 4. All checkboxes (.chk)
+        page.querySelectorAll(".chk").forEach((chk, i) => {
+          const k = `${prefix}chk_${i}`;
+          if (store[k]) chk.classList.add("is-checked");
+          chk.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const active = chk.classList.toggle("is-checked");
+            store[k] = active ? 1 : 0;
+            markSaved();
+          });
+        });
+
+        // 5. Monthly Focus lines & Priority / Review / To-Do lines
+        page.querySelectorAll(".focus-line").forEach((el, i) => {
+          setEditable(el, `${prefix}foc_${i}`);
+          el.classList.add("digi-line-input");
+        });
+        page.querySelectorAll(".priority-lines span").forEach((el, i) => {
+          setEditable(el, `${prefix}pri_${i}`);
+          el.classList.add("digi-line-input");
+        });
+        page.querySelectorAll(".review-lines span").forEach((el, i) => {
+          setEditable(el, `${prefix}rev_${i}`);
+          el.classList.add("digi-line-input");
+        });
+
+        // 6. Monthly Calendar day cells
+        page.querySelectorAll(".cal-table td").forEach((td, i) => {
+          if (td.classList.contains("empty-day")) return;
+          td.appendChild(makeEditableDiv(`${prefix}cal_${i}`, "digi-cal-note"));
+        });
+
+        // 7. Budget table cells & Monthly Total
+        page.querySelectorAll(".budget-table tbody tr td").forEach((td, i) => {
+          if (td.colSpan > 1) return;
+          setEditable(td, `${prefix}bud_${i}`);
+        });
+
+        // 8. Habit Tracker table (editable habit name + clickable 1..31 cells + auto total)
+        page.querySelectorAll(".habit-table tbody tr").forEach((row, ri) => {
+          const nameCell = row.querySelector("td.col-habit");
+          if (nameCell) {
+            const num = nameCell.textContent.trim();
+            nameCell.textContent = `${num} `;
+            nameCell.appendChild(makeEditableSpan(`${prefix}habname_${ri}`));
+          }
+          const goalCell = row.querySelector("td.col-goal");
+          if (goalCell) goalCell.classList.add("habit-total-cell");
+
+          row.querySelectorAll("td:not(.col-habit):not(.col-goal)").forEach((td, di) => {
+            if (td.style.background) return; // skip invalid day like Feb 30
+            td.classList.add("habit-day-cell");
+            const k = `${prefix}hab_${ri}_${di}`;
+            if (store[k]) td.classList.add("is-done");
+            td.addEventListener("click", () => {
+              const on = td.classList.toggle("is-done");
+              store[k] = on ? 1 : 0;
+              updateHabitRowTotal(row);
+              markSaved();
+            });
+          });
+          updateHabitRowTotal(row);
+        });
+
+        // 9. Mood / Energy / Sleep graph cells (cycle: empty -> Mood -> Energy -> Sleep -> empty)
+        const dotStates = ["", "dot-mood", "dot-energy", "dot-sleep"];
+        page.querySelectorAll(".graph-table tbody tr:not(.x-axis) td:not(.y-axis)").forEach((td, i) => {
+          td.classList.add("graph-dot-cell");
+          const k = `${prefix}gr_${i}`;
+          const saved = store[k] || "";
+          if (saved) td.classList.add(saved);
+          td.addEventListener("click", () => {
+            const curIdx = dotStates.indexOf(store[k] || "");
+            const next = dotStates[(curIdx + 1) % dotStates.length];
+            dotStates.forEach(cls => { if (cls) td.classList.remove(cls); });
+            if (next) td.classList.add(next);
+            store[k] = next;
+            markSaved();
+          });
+        });
+
+        // 10. Brain Dump / Weekly Day Cards / Learning log boxes
+        page.querySelectorAll(".brain-dump, .day-card-body, .learning-log-grid .box-open").forEach((box, i) => {
+          box.appendChild(makeEditableDiv(`${prefix}txt_${i}`, "digi-block"));
+        });
+
+        // 11. Weekly tasks & generic inline blank lines
+        page.querySelectorAll(".box > div > div > span[style*='border-bottom']").forEach((sp, i) => {
+          setEditable(sp, `${prefix}wtask_${i}`);
+          sp.classList.add("digi-inline");
+        });
+
+        // 12. Projects & Reading Tracker tables + clickable stars & progress circles
+        page.querySelectorAll(".tracker-table tbody tr").forEach((row, ri) => {
+          row.querySelectorAll("td").forEach((td, ci) => {
+            if (ci === 0 && /^\d+$/.test(td.textContent.trim())) return;
+            if (td.classList.contains("stars")) {
+              const k = `${prefix}star_${ri}_${ci}`;
+              const drawStars = (n) => {
+                td.textContent = "★".repeat(n) + "☆".repeat(5 - n);
+              };
+              drawStars(store[k] || 0);
+              td.addEventListener("click", () => {
+                const next = ((store[k] || 0) + 1) % 6;
+                store[k] = next;
+                drawStars(next);
+                markSaved();
+              });
+            } else if (td.textContent.includes("○")) {
+              td.classList.add("proj-prog-cell");
+              const k = `${prefix}pp_${ri}_${ci}`;
+              const drawDots = (n) => {
+                td.textContent = Array.from({ length: 5 }, (_, idx) => (idx < n ? "●" : "○")).join(" ");
+              };
+              drawDots(store[k] || 0);
+              td.addEventListener("click", () => {
+                const next = ((store[k] || 0) + 1) % 6;
+                store[k] = next;
+                drawDots(next);
+                markSaved();
+              });
+            } else {
+              setEditable(td, `${prefix}tr_${ri}_${ci}`);
+            }
+          });
+        });
+
+        // 13. Notes & Sketches / General Notes full-page editable area
+        const blankHead = page.querySelector(".blank-grid-header");
+        if (blankHead) {
+          const canvas = page.querySelector(".grid-canvas");
+          if (canvas && !canvas.querySelector(".digi-full-notes")) {
+            const area = makeEditableDiv(`${prefix}fullnotes`, "digi-full-notes");
+            canvas.appendChild(area);
+          }
+          const dateSlot = blankHead.querySelector("span[style*='border-bottom']");
+          if (dateSlot) setEditable(dateSlot, `${prefix}bdate`);
+        }
+
+        // 14. Freehand drawing canvas overlay on every grid canvas
+        const gridCanvas = page.querySelector(".grid-canvas");
+        if (gridCanvas && !gridCanvas.querySelector(".draw-canvas")) {
+          const cv = document.createElement("canvas");
+          cv.className = "draw-canvas";
+          gridCanvas.appendChild(cv);
+          initDrawCanvas(cv, `${prefix}draw`);
+        }
+      });
+    }
+
+    /* ===== TOOLBAR DIGITAL CONTROLS ===== */
+    const writeBtn = document.getElementById("writeModeBtn");
+    const drawBtn = document.getElementById("drawModeBtn");
+    writeBtn.addEventListener("click", () => {
+      document.body.classList.remove("draw-mode");
+      writeBtn.classList.add("active-mode");
+      drawBtn.classList.remove("active-mode");
+    });
+    drawBtn.addEventListener("click", () => {
+      document.body.classList.add("draw-mode");
+      drawBtn.classList.add("active-mode");
+      writeBtn.classList.remove("active-mode");
+    });
+
+    ["toolPen", "toolHighlight", "toolErase"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => {
+        drawTool = id === "toolPen" ? "pen" : (id === "toolHighlight" ? "highlight" : "erase");
+        ["toolPen", "toolHighlight", "toolErase"].forEach(btnId => {
+          document.getElementById(btnId).classList.toggle("active-mode", btnId === id);
+        });
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "2027-tracker-notebook-backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          store = JSON.parse(reader.result) || {};
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          renderNotebook();
+          markSaved("✓ Restored");
+        } catch (err) {
+          alert("Could not import backup file — please choose a valid .json backup.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Clear ALL saved text, checkmarks, habits, graphs, and drawings from this browser?")) return;
+      store = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderNotebook();
+      markSaved("✓ Cleared");
+    });
+
+    document.getElementById("modeSelect").addEventListener("change", renderNotebook);
+    document.getElementById("weekStartSelect").addEventListener("change", renderNotebook);
+    document.getElementById("colorThemeSelect").addEventListener("change", (e) => {
+      document.body.classList.toggle("theme-mono", e.target.value === "mono");
+    });
+    document.getElementById("gridToneSelect").addEventListener("change", (e) => {
+      document.body.classList.toggle("grid-medium", e.target.value === "medium");
+    });
+
+    renderNotebook();
+  </script>
+</body>
+</html>
